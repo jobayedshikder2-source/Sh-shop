@@ -1,0 +1,13 @@
+{
+  "name": "sk-shop-functions",
+  "description": "Firebase Cloud Functions for SK Shop Admin Email (Nodemailer + Gmail SMTP) and FCM Order Notifications",
+  "main": "index.js",
+  "engines": {
+    "node": "20"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.0.0",
+    "nodemailer": "^6.9.15"
+  }
+}

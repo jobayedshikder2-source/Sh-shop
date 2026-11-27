@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AmarStore - Mobile Homepage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f3f3f5",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#002116",
+                    "tertiary": "#454547",
+                    "surface-container-highest": "#e2e2e4",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#ffb691",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#046c50",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#f0f0f2",
+                    "surface": "#f9f9fb",
+                    "outline": "#6f7a73",
+                    "on-primary-container": "#92e7c3",
+                    "tertiary-container": "#5d5c5e",
+                    "primary": "#00503a",
+                    "inverse-primary": "#83d7b4",
+                    "surface-variant": "#e2e2e4",
+                    "on-secondary-fixed": "#341100",
+                    "on-primary-fixed-variant": "#00513b",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#2f3132",
+                    "surface-bright": "#f9f9fb",
+                    "primary-fixed": "#9ef4d0",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#eeeef0",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#bec9c2",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#1b1b1d",
+                    "on-secondary-fixed-variant": "#793100",
+                    "background": "#f9f9fb",
+                    "primary-fixed-dim": "#83d7b4",
+                    "secondary-container": "#fe7b29",
+                    "surface-container-high": "#e8e8ea",
+                    "on-secondary-container": "#602600",
+                    "surface-dim": "#d9dadc",
+                    "on-tertiary-fixed-variant": "#474649",
+                    "primary-container": "#006a4e",
+                    "secondary-fixed": "#ffdbcb",
+                    "on-surface-variant": "#3f4944",
+                    "tertiary-fixed-dim": "#c8c6c8",
+                    "on-background": "#1a1c1d",
+                    "secondary": "#9e4300",
+                    "tertiary-fixed": "#e4e2e4",
+                    "on-surface": "#1a1c1d",
+                    "on-tertiary-container": "#d7d5d7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "base": "8px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "40px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "price-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "price-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Hide scrollbar for horizontal scrolling elements */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-20 md:pb-0">
+<!-- TopNavBar (Web) -->
+<nav class="hidden md:flex justify-between items-center w-full px-margin-desktop h-16 z-50 shadow-md bg-surface full-width top-0 sticky">
+<div class="flex items-center gap-6">
+<span class="font-headline-md text-headline-md font-bold text-primary">AmarStore</span>
+<div class="hidden md:flex gap-6">
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-secondary hover:bg-surface-container-low transition-colors active:scale-95 duration-150 py-1" href="#">Electronics</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors active:scale-95 duration-150 py-1" href="#">Fashion</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors active:scale-95 duration-150 py-1" href="#">Grocery</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors active:scale-95 duration-150 py-1" href="#">Deals</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline rounded-full focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-64 transition-all" placeholder="Search..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">search</span>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-150 text-primary">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-150 text-primary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-150 text-primary">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</nav>
+<!-- Mobile Header -->
+<header class="md:hidden sticky top-0 z-40 bg-surface shadow-md px-margin-mobile py-4 flex items-center justify-between">
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">AmarStore</span>
+<div class="flex gap-2">
+<button class="p-2 rounded-full text-on-surface-variant bg-surface-container-lowest">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="p-2 rounded-full text-on-surface-variant bg-surface-container-lowest relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-container-max mx-auto md:px-margin-desktop md:py-8">
+<!-- Hero Banner (Mobile Optimized) -->
+<section class="w-full bg-primary-container px-margin-mobile py-6 md:rounded-xl md:mb-8 relative overflow-hidden flex flex-col justify-center min-h-[200px]">
+<div class="relative z-10 w-full md:w-1/2">
+<span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-label-md font-label-md mb-3 font-semibold shadow-sm">Mega Sale</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-display-lg md:text-display-lg text-on-primary-container mb-2 text-white">Up to 60% Off Electronics</h1>
+<p class="font-body-md text-body-md text-on-primary-container opacity-90 mb-4 text-white">Upgrade your lifestyle today.</p>
+<button class="bg-secondary text-on-secondary font-label-md text-label-md px-6 py-3 rounded-lg shadow-md hover:bg-secondary-fixed transition-colors active:scale-95">Shop Now</button>
+</div>
+<div class="absolute right-0 top-0 h-full w-1/2 opacity-30 pointer-events-none" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist space. The composition includes sleek electronic gadgets floating amidst the shapes. The lighting is high-key, creating a bright, modern light-mode aesthetic. The color palette relies on deep greens, pristine whites, and vibrant orange accents, communicating a vibrant, reliable, and professional e-commerce feel." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC63KbuEDqBETMkaPSBb8zDZEYOm0bQWVUFxRhGuZpeRWEt-x8xnT4nvzha_WHZPdoX-AbsLHOHg_moDIYpAynjBJG8VRNFrvjD2kXXAXeVxMXwlKdrux_8Cb2ckIeN5f9aC0VmvAJV37kqIGpCrnVau2KJuFTQZVKD4tNxLU5oc4mb0fybDW1Np6_kHPQ7osMQaDVDHwnh7mABH3JSiJr6zwfuNrbdEFHqrvXY5FC6vP-ESy2HPrsP')"></div>
+</section>
+<!-- Quick Categories (Mobile Bento) -->
+<section class="px-margin-mobile py-6 md:px-0">
+<div class="grid grid-cols-4 gap-3 md:gap-6">
+<a class="flex flex-col items-center justify-center p-3 bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] active:scale-95 transition-transform hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]" href="#">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container mb-2">
+<span class="material-symbols-outlined">smartphone</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface text-center">Phones</span>
+</a>
+<a class="flex flex-col items-center justify-center p-3 bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] active:scale-95 transition-transform hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary mb-2">
+<span class="material-symbols-outlined">checkroom</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface text-center">Fashion</span>
+</a>
+<a class="flex flex-col items-center justify-center p-3 bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] active:scale-95 transition-transform hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary mb-2">
+<span class="material-symbols-outlined">local_mall</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface text-center">Grocery</span>
+</a>
+<a class="flex flex-col items-center justify-center p-3 bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] active:scale-95 transition-transform hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]" href="#">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary mb-2">
+<span class="material-symbols-outlined">health_and_beauty</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface text-center">Beauty</span>
+</a>
+</div>
+</section>
+<!-- Flash Sales (Horizontal Scroll) -->
+<section class="py-6 bg-surface-container-lowest border-y border-outline-variant md:rounded-xl md:border md:mb-8">
+<div class="px-margin-mobile flex justify-between items-end mb-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+                        Flash Sales
+                        <span class="material-symbols-outlined text-error icon-filled">local_fire_department</span>
+</h2>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Ends in <span class="font-bold text-error">04:23:10</span></p>
+</div>
+<a class="font-label-md text-label-md text-primary flex items-center active:opacity-70" href="#">
+                    See All <span class="material-symbols-outlined text-sm">chevron_right</span>
+</a>
+</div>
+<div class="flex overflow-x-auto no-scrollbar gap-4 px-margin-mobile pb-4 snap-x">
+<!-- Product Card 1 -->
+<div class="min-w-[160px] md:min-w-[200px] bg-surface rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] snap-start flex flex-col overflow-hidden relative">
+<span class="absolute top-2 left-2 bg-error text-on-error font-label-md text-[10px] px-2 py-1 rounded-sm z-10">-40%</span>
+<div class="h-32 md:h-40 w-full bg-surface-container-low" data-alt="A clean, minimalist product shot of a sleek modern smartwatch on a bright, high-key white background. The lighting is soft and even, typical of premium e-commerce photography. Subtle shadows ground the object. The overall aesthetic is professional, modern, and reliable, utilizing a crisp corporate modern style with tactile accents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBE8JktzeZ4QWBO-t3epAQYvkR2YFnUn5kLViCvpLLpCJ7kcscXzTGjFvX2hyfy1UZccNUQkZGvaLd7vTLx09BqVIMQGmV5WfsG8wxRZ3WN9mWx8qEo8jMkUgT2yRVwoUbXxvintsRVufuAWEM0KbIWoJcFkeFTxiIFDPm78mjQmJxHAJmBl9rkwe2847DClAgZKl6oKhIiP-xSLuqZ8dLWnNPsxrJV7GBUaVs8K59cELAd6WimgTBG')"></div>
+<div class="p-3 flex flex-col flex-grow">
+<h3 class="font-body-md text-sm text-on-surface line-clamp-2 mb-1">Smartwatch Pro Gen 4 with Heart Rate Monitor</h3>
+<div class="mt-auto">
+<p class="font-price-lg text-price-lg text-primary">৳3,500</p>
+<p class="text-xs text-on-surface-variant line-through mb-2">৳5,800</p>
+<button class="w-full bg-secondary text-on-secondary py-2 rounded font-label-md text-sm active:scale-95 transition-transform shadow-sm">Add</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="min-w-[160px] md:min-w-[200px] bg-surface rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] snap-start flex flex-col overflow-hidden relative">
+<span class="absolute top-2 left-2 bg-error text-on-error font-label-md text-[10px] px-2 py-1 rounded-sm z-10">-25%</span>
+<div class="h-32 md:h-40 w-full bg-surface-container-low" data-alt="A clean, minimalist product shot of a pair of high-end noise-canceling wireless headphones resting on a bright, high-key white background. The lighting is soft and even, emphasizing the smooth matte texture of the product. Subtle shadows provide a sense of depth. The visual style is crisp, corporate modern, and highly professional, fitting a trustworthy e-commerce platform." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCUf1W5VdMBqrX76Iz5iFlhTBx9DEsTYVjvOzaZJXjYhDFHlAa_5_dsSO0IYdXGwH3ISve-X-IElQyjndw1j6PjBTmo8-Ctd8cCmrVD_0mQpA2b4TW8Ajsfu7ao1JHoCWqNztaqgIkMsHjuk78uUt7HUljgThpRV52x3Ui6bJd-Mq-JVKRoCT5yFedVnMiWiC9cFv9zDz1ecgRuJv3rsVT3vEwJOAg1C_zswwm3kpB_odYA4AZBO2JK')"></div>
+<div class="p-3 flex flex-col flex-grow">
+<h3 class="font-body-md text-sm text-on-surface line-clamp-2 mb-1">Noise Cancelling Wireless Headphones XT</h3>
+<div class="mt-auto">
+<p class="font-price-lg text-price-lg text-primary">৳12,000</p>
+<p class="text-xs text-on-surface-variant line-through mb-2">৳16,000</p>
+<button class="w-full bg-secondary text-on-secondary py-2 rounded font-label-md text-sm active:scale-95 transition-transform shadow-sm">Add</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="min-w-[160px] md:min-w-[200px] bg-surface rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] snap-start flex flex-col overflow-hidden relative">
+<span class="absolute top-2 left-2 bg-error text-on-error font-label-md text-[10px] px-2 py-1 rounded-sm z-10">-15%</span>
+<div class="h-32 md:h-40 w-full bg-surface-container-low" data-alt="A clean, minimalist product shot of an elegant glass bottle of men's cologne on a pristine white background. The lighting highlights the transparency of the glass and the metallic cap. Soft ambient shadows ground the object. The presentation relies on a professional, high-end e-commerce aesthetic, emphasizing clarity and modern corporate reliability." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuALNJEPbvK0DgWJrmk0eju1q_5BHeDxBpdzOhW0xTqQo2CeZ-fjTj85gDM9lMGDoKTXP3ElrR9U-Mj0TgwddskA4Es9o0AbzH2fKPUlxo4h9OOnuqI_bsZ9u77uxzkPfLwVttJxT8NXRKRxs1KOFXr6H7dxYLpPQ0NoNq6Ot0m0unS72cU-f1l1iReXqLBjCEFCbU84K1lqvv8yTaD_EBdZKqHMTEBiVgBJtSsV6FmrlSz0mpZR-te4')"></div>
+<div class="p-3 flex flex-col flex-grow">
+<h3 class="font-body-md text-sm text-on-surface line-clamp-2 mb-1">Oceanic Fresh Eau De Parfum 100ml</h3>
+<div class="mt-auto">
+<p class="font-price-lg text-price-lg text-primary">৳4,250</p>
+<p class="text-xs text-on-surface-variant line-through mb-2">৳5,000</p>
+<button class="w-full bg-secondary text-on-secondary py-2 rounded font-label-md text-sm active:scale-95 transition-transform shadow-sm">Add</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Signals -->
+<section class="px-margin-mobile py-6 mb-8 md:grid md:grid-cols-3 md:gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center gap-3 mb-3 md:mb-0 shadow-sm border border-surface-variant">
+<span class="material-symbols-outlined text-primary text-3xl">verified_user</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Secure Shopping</h4>
+<p class="font-body-md text-xs text-on-surface-variant">Google Security Certified</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center gap-3 mb-3 md:mb-0 shadow-sm border border-surface-variant">
+<span class="material-symbols-outlined text-primary text-3xl">account_balance_wallet</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Local Payments</h4>
+<p class="font-body-md text-xs text-on-surface-variant">bKash, Nagad, Cards</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center gap-3 shadow-sm border border-surface-variant">
+<span class="material-symbols-outlined text-primary text-3xl">local_shipping</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Fast Delivery</h4>
+<p class="font-body-md text-xs text-on-surface-variant">Nationwide coverage</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 md:hidden z-50 bg-surface shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 font-label-md text-label-md active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined icon-filled mb-1">home</span>
+<span class="text-xs">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-xl px-3 py-1 font-label-md text-label-md active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">category</span>
+<span class="text-xs">Categories</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-xl px-3 py-1 font-label-md text-label-md active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">shopping_bag</span>
+<span class="text-xs">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-xl px-3 py-1 font-label-md text-label-md active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="text-xs">Account</span>
+</a>
+</nav>
+<!-- Footer (Web) -->
+<footer class="hidden md:grid grid-cols-4 gap-gutter px-margin-desktop py-12 max-w-container-max mx-auto full-width mt-auto bg-surface-container-lowest">
+<div class="col-span-1">
+<span class="font-headline-md text-headline-md text-primary font-bold block mb-4">AmarStore</span>
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant text-sm mb-4">Your trusted partner for professional, vibrant, and reliable e-commerce in Bangladesh.</p>
+<p class="font-body-md text-body-md text-on-surface text-sm">© 2024 AmarStore Bangladesh. All Rights Reserved.</p>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-4 font-bold">Support</h4>
+<ul class="space-y-2">
+<li><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-primary hover:underline transition-all" href="#">About Us</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-primary hover:underline transition-all" href="#">Warranty Policy</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-primary hover:underline transition-all" href="#">Returns</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface mb-4 font-bold">Payments</h4>
+<ul class="space-y-2">
+<li><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-primary hover:underline transition-all" href="#">bKash Payment</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-primary hover:underline transition-all" href="#">Nagad Support</a></li>
+</ul>
+</div>
+</footer>
+</body></html>

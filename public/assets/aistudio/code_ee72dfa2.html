@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notification Settings - AmarStore</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#ffb691",
+                        "outline": "#6f7a73",
+                        "tertiary-fixed": "#e4e2e4",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#1a1c1d",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#f0f0f2",
+                        "surface-variant": "#e2e2e4",
+                        "on-surface-variant": "#3f4944",
+                        "primary-fixed-dim": "#83d7b4",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#d7d5d7",
+                        "surface-bright": "#f9f9fb",
+                        "on-primary-fixed": "#002116",
+                        "secondary-container": "#fe7b29",
+                        "on-secondary-fixed-variant": "#793100",
+                        "on-primary-container": "#92e7c3",
+                        "surface-container-low": "#f3f3f5",
+                        "surface": "#f9f9fb",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#bec9c2",
+                        "on-primary-fixed-variant": "#00513b",
+                        "on-secondary-container": "#602600",
+                        "on-secondary-fixed": "#341100",
+                        "primary-container": "#006a4e",
+                        "on-background": "#1a1c1d",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#474649",
+                        "primary-fixed": "#9ef4d0",
+                        "inverse-surface": "#2f3132",
+                        "surface-dim": "#d9dadc",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#c8c6c8",
+                        "surface-tint": "#046c50",
+                        "on-tertiary-fixed": "#1b1b1d",
+                        "surface-container": "#eeeef0",
+                        "surface-container-highest": "#e2e2e4",
+                        "tertiary-container": "#5d5c5e",
+                        "background": "#f9f9fb",
+                        "primary": "#00503a",
+                        "secondary-fixed": "#ffdbcb",
+                        "surface-container-high": "#e8e8ea",
+                        "tertiary": "#454547",
+                        "secondary": "#9e4300",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#83d7b4",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "price-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "price-lg": ["20px", { "lineHeight": "24px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #00503a;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #00503a;
+        }
+        .toggle-checkbox:checked:before {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg font-body-lg min-h-screen flex flex-col">
+<!-- Top Navigation (Hidden on Mobile) -->
+<header class="w-full sticky top-0 shadow-md dark:bg-surface-container-highest bg-surface dark:bg-inverse-surface z-50 hidden md:block">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 mx-auto max-w-container-max">
+<div class="flex items-center gap-6">
+<a class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim" href="#">AmarStore</a>
+<nav class="flex gap-4">
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md active:opacity-80" href="#">Offers</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md active:opacity-80" href="#">Categories</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors font-label-md text-label-md active:opacity-80" href="#">Help</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end max-w-md mx-6">
+<div class="relative w-full">
+<input class="w-full bg-surface-container border border-surface-variant rounded-full py-2 pl-4 pr-10 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent font-body-md text-body-md text-on-surface" placeholder="Search..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant cursor-pointer" data-icon="search">search</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-primary dark:text-primary-fixed-dim">
+<button class="hover:text-primary dark:hover:text-primary-fixed-dim transition-colors active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:text-primary dark:hover:text-primary-fixed-dim transition-colors active:opacity-80">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover border border-surface-variant" data-alt="A professional headshot of a user against a neutral background, high-key lighting, corporate modern aesthetic with deep greens and warm orange subtle accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOM5zSOAkBImwvcBnUGgYsphJ17YsJ3Jce0M4pFD9M8GTdRbqEME9WJ9zi8YgJjClIPKVWxuif07zrwAzT17ptdYtKnSMH1T9PGcEpeaZ84qrrR0r25FEhS99vAoAFinhdwEDXrHQOvG9Vl8lwFQEd9OzvbC1Zm3rlxbpMVjm2PxKTRZkU6vE2aT9Hh87vJzsM2M1BR01gkyVzm3QMUGc9crspsax4diz0nDWYVxH5p5UbRTkOfzj7"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-12 mb-20 md:mb-0">
+<div class="mb-8">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-2">Notification Settings</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage how you receive alerts and updates from AmarStore.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Sidebar Navigation (Desktop only, simulated) -->
+<aside class="hidden lg:block col-span-1">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-variant p-4 sticky top-24">
+<ul class="space-y-2">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span> Profile Information
+                            </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span> Alert Preferences
+                            </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="security">security</span> Security
+                            </a>
+</li>
+</ul>
+</div>
+</aside>
+<!-- Settings Content -->
+<div class="col-span-1 lg:col-span-2 space-y-6">
+<!-- Real-time Order Status (Highlighted) -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-primary-fixed-dim overflow-hidden relative">
+<div class="absolute top-0 left-0 w-2 h-full bg-primary"></div>
+<div class="p-6 md:p-8 pl-8 md:pl-10">
+<div class="flex items-start justify-between mb-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="local_shipping" data-weight="fill" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+                                    Real-time Order Status
+                                </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Crucial updates for buyers and sellers. Never miss a status change.</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-surface rounded-lg border border-surface-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" data-icon="sms">sms</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface">SMS Alerts (BD)</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">+880 17XX-XXXXXX</div>
+</div>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer border-outline-variant" id="toggle1" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-high cursor-pointer" for="toggle1"></label>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface rounded-lg border border-surface-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline" data-icon="mail">mail</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Email Notifications</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">user@example.com</div>
+</div>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer border-outline-variant" id="toggle2" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-high cursor-pointer" for="toggle2"></label>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface rounded-lg border border-surface-variant">
+<div class="flex items-center gap-3">
+<!-- WhatsApp simulation icon -->
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="forum">forum</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface">WhatsApp Updates</div>
+<div class="font-body-md text-body-md text-on-surface-variant text-sm">Instant messaging</div>
+</div>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer border-outline-variant" id="toggle3" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-high cursor-pointer" for="toggle3"></label>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile only) -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl shadow-[0_-8px_24px_rgba(0,0,0,0.08)] bg-surface dark:bg-inverse-surface md:hidden">
+<div class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-2 bg-surface-container-lowest dark:bg-inverse-surface">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-variant dark:hover:bg-surface-container-highest scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md mt-1 text-xs">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-variant dark:hover:bg-surface-container-highest scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="package_2">package_2</span>
+<span class="font-label-md text-label-md mt-1 text-xs">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-variant dark:hover:bg-surface-container-highest scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-label-md text-label-md mt-1 text-xs">Notifications</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-4 py-1 hover:bg-surface-variant dark:hover:bg-surface-container-highest scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md mt-1 text-xs">Account</span>
+</a>
+</div>
+</nav>
+</body></html>

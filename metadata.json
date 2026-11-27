@@ -1,0 +1,6 @@
+{
+  "name": "SK Shop",
+  "description": "Modern Bangladesh fashion e-commerce app with Google Sign-In, Firestore real-time catalog, cart, wishlist, order tracking, FCM push & email alerts, and Admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

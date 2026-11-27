@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SellerCentral - Payments</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#e2e2e4",
+                    "on-primary-container": "#92e7c3",
+                    "outline-variant": "#bec9c2",
+                    "on-background": "#1a1c1d",
+                    "inverse-surface": "#2f3132",
+                    "surface-container-low": "#f3f3f5",
+                    "secondary-fixed": "#ffdbcb",
+                    "primary-fixed-dim": "#83d7b4",
+                    "secondary": "#9e4300",
+                    "on-tertiary-fixed": "#1b1b1d",
+                    "on-surface-variant": "#3f4944",
+                    "on-surface": "#1a1c1d",
+                    "inverse-primary": "#83d7b4",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#341100",
+                    "on-tertiary-fixed-variant": "#474649",
+                    "on-secondary-container": "#602600",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#e2e2e4",
+                    "tertiary-fixed-dim": "#c8c6c8",
+                    "primary-container": "#006a4e",
+                    "on-primary-fixed": "#002116",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#e4e2e4",
+                    "outline": "#6f7a73",
+                    "on-error": "#ffffff",
+                    "inverse-on-surface": "#f0f0f2",
+                    "on-tertiary-container": "#d7d5d7",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#9ef4d0",
+                    "secondary-container": "#fe7b29",
+                    "surface-tint": "#046c50",
+                    "surface": "#f9f9fb",
+                    "secondary-fixed-dim": "#ffb691",
+                    "on-secondary-fixed-variant": "#793100",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "primary": "#00503a",
+                    "surface-container-high": "#e8e8ea",
+                    "surface-dim": "#d9dadc",
+                    "tertiary-container": "#5d5c5e",
+                    "error-container": "#ffdad6",
+                    "background": "#f9f9fb",
+                    "tertiary": "#454547",
+                    "surface-container": "#eeeef0",
+                    "on-primary-fixed-variant": "#00513b",
+                    "surface-bright": "#f9f9fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "40px",
+                    "gutter": "24px",
+                    "container-max": "1280px",
+                    "base": "8px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "price-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "price-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar (Hidden on Mobile, Flex on Desktop) -->
+<nav class="bg-surface-container-low dark:bg-surface-container-lowest h-screen w-64 hidden md:flex flex-col border-r border-outline-variant fixed left-0 top-0 p-4 space-y-4 z-40">
+<div class="flex items-center gap-3 mb-8 px-2">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-lg">
+                DS
+             </div>
+<div>
+<h2 class="font-label-md text-label-md text-primary dark:text-primary-fixed font-bold">Deshi Store</h2>
+<p class="text-xs text-on-surface-variant">Verified Merchant</p>
+</div>
+</div>
+<ul class="space-y-2 flex-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all font-label-md text-label-md scale-100 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all font-label-md text-label-md scale-100 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span>Orders</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all font-label-md text-label-md scale-100 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold font-label-md text-label-md scale-100 active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="payments" data-weight="fill" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span>Payments</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all font-label-md text-label-md scale-100 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</li>
+</ul>
+<button class="w-full bg-primary text-on-primary rounded-lg py-3 font-label-md text-label-md font-bold mt-auto hover:bg-primary-fixed-variant transition-colors">
+            New Product
+        </button>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar (Web & Mobile) -->
+<header class="w-full sticky top-0 z-50 flex items-center justify-between px-margin-mobile md:px-margin-desktop py-4 bg-surface dark:bg-background shadow-md dark:border-b dark:border-outline-variant">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Button -->
+<button class="md:hidden text-on-surface-variant p-2">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">
+                    SellerCentral
+                </div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full focus:ring-2 focus:ring-primary text-sm w-64 transition-all" placeholder="Search..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors duration-200 cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors duration-200 cursor-pointer active:scale-95 transition-transform hidden sm:block">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-2 text-primary font-bold hover:bg-surface-container-low rounded-full transition-colors duration-200 cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop bg-surface-bright max-w-container-max mx-auto w-full">
+<div class="mb-8">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-2">Payouts &amp; Finance</h1>
+<p class="text-on-surface-variant font-body-md text-body-md">Manage your earnings, withdraw funds, and view transaction history.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Earnings Summary (Bento Box 1) -->
+<div class="lg:col-span-2 space-y-gutter">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Current Balance -->
+<div class="bg-primary text-on-primary rounded-xl p-6 shadow-md relative overflow-hidden">
+<!-- Decorative Circle -->
+<div class="absolute -right-10 -top-10 w-32 h-32 bg-primary-fixed opacity-20 rounded-full"></div>
+<div class="absolute right-10 bottom-10 w-16 h-16 bg-primary-container opacity-40 rounded-full"></div>
+<h3 class="font-label-md text-label-md text-primary-fixed-dim uppercase tracking-wider mb-2">Current Balance</h3>
+<div class="font-display-lg text-display-lg mb-1">৳ 45,250</div>
+<p class="text-sm text-surface-container-high flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span> +12% from last week
+                            </p>
+</div>
+<!-- Total Revenue & Next Payout -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-surface-container-highest flex flex-col justify-between">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-1">Total Revenue (All Time)</h3>
+<div class="font-headline-lg text-headline-lg text-on-background">৳ 1,204,500</div>
+</div>
+<div class="mt-4 pt-4 border-t border-surface-container-highest flex items-center justify-between">
+<div>
+<h4 class="text-xs text-on-surface-variant font-medium">Next Auto Payout</h4>
+<p class="font-label-md text-label-md text-on-background mt-1">Oct 15, 2023</p>
+</div>
+<div class="bg-surface-container text-on-surface px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">schedule</span> Processing
+                                </div>
+</div>
+</div>
+</div>
+<!-- Transaction History -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container-highest overflow-hidden">
+<div class="p-6 border-b border-surface-container-highest flex justify-between items-center bg-surface">
+<h3 class="font-headline-md text-headline-md text-on-background">Recent Transactions</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-container-highest bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+<th class="p-4 font-semibold">Date</th>
+<th class="p-4 font-semibold">Method</th>
+<th class="p-4 font-semibold">Amount</th>
+<th class="p-4 font-semibold text-right">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-surface-container-highest hover:bg-surface-container-lowest transition-colors">
+<td class="p-4 text-on-background text-sm">Oct 01, 2023</td>
+<td class="p-4 text-on-background text-sm flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-error text-on-error flex items-center justify-center text-xs font-bold">bK</div>
+                                            bKash - 017XXXXXX45
+                                        </td>
+<td class="p-4 font-price-lg text-price-lg text-on-background">৳ 12,000</td>
+<td class="p-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-fixed text-on-primary-fixed">
+                                                Completed
+                                            </span>
+</td>
+</tr>
+<tr class="border-b border-surface-container-highest hover:bg-surface-container-lowest transition-colors">
+<td class="p-4 text-on-background text-sm">Sep 15, 2023</td>
+<td class="p-4 text-on-background text-sm flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center text-xs font-bold">N</div>
+                                            Nagad - 019XXXXXX22
+                                        </td>
+<td class="p-4 font-price-lg text-price-lg text-on-background">৳ 8,500</td>
+<td class="p-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-fixed text-on-primary-fixed">
+                                                Completed
+                                            </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-4 text-on-background text-sm">Sep 01, 2023</td>
+<td class="p-4 text-on-background text-sm flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-tertiary-container text-on-tertiary-container flex items-center justify-center text-xs">
+<span class="material-symbols-outlined text-sm">account_balance</span>
+</div>
+                                            Bank - BRAC Bank
+                                        </td>
+<td class="p-4 font-price-lg text-price-lg text-on-background">৳ 25,000</td>
+<td class="p-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-fixed text-on-primary-fixed">
+                                                Completed
+                                            </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Withdrawal Section (Bento Box 2) -->
+<div class="lg:col-span-1">
+<div class="glass-card rounded-xl p-6 shadow-lg h-full flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-background mb-1">Request Payout</h3>
+<p class="text-sm text-on-surface-variant mb-6">Withdraw your available funds instantly to your preferred account.</p>
+<form class="space-y-5 flex-1">
+<!-- Amount -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Amount to Withdraw (৳)</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-price-lg text-price-lg text-on-surface-variant">৳</span>
+<input class="w-full pl-8 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary font-price-lg text-price-lg text-on-background transition-colors" placeholder="0.00" type="number" value="45250"/>
+</div>
+<div class="mt-1 flex justify-between text-xs text-on-surface-variant">
+<span>Available: ৳ 45,250</span>
+<button class="text-primary font-medium hover:underline" type="button">Withdraw Max</button>
+</div>
+</div>
+<!-- Method -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Payout Method</label>
+<div class="grid grid-cols-3 gap-2">
+<label class="cursor-pointer relative">
+<input checked="" class="peer sr-only" name="payout_method" type="radio"/>
+<div class="p-3 text-center rounded-lg border border-outline-variant peer-checked:border-primary peer-checked:bg-primary-fixed peer-checked:text-on-primary-fixed hover:bg-surface-container transition-colors">
+<div class="font-bold text-sm">bKash</div>
+</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="peer sr-only" name="payout_method" type="radio"/>
+<div class="p-3 text-center rounded-lg border border-outline-variant peer-checked:border-primary peer-checked:bg-primary-fixed peer-checked:text-on-primary-fixed hover:bg-surface-container transition-colors">
+<div class="font-bold text-sm">Nagad</div>
+</div>
+</label>
+<label class="cursor-pointer relative">
+<input class="peer sr-only" name="payout_method" type="radio"/>
+<div class="p-3 text-center rounded-lg border border-outline-variant peer-checked:border-primary peer-checked:bg-primary-fixed peer-checked:text-on-primary-fixed hover:bg-surface-container transition-colors">
+<div class="font-bold text-sm">Bank</div>
+</div>
+</label>
+</div>
+</div>
+<!-- Account Number -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">Account Number</label>
+<input class="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-on-background transition-colors" placeholder="e.g., 017XXXXXXXX" type="text"/>
+</div>
+<!-- Security Pin (Optional for visual trust) -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2">PIN / Password</label>
+<input class="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-on-background transition-colors" placeholder="••••••••" type="password"/>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container py-3 rounded-lg font-label-md text-label-md font-bold hover:opacity-90 transition-opacity mt-4 flex justify-center items-center gap-2" type="button">
+<span class="material-symbols-outlined text-sm">bolt</span>
+                                Confirm Withdrawal
+                            </button>
+<p class="text-xs text-center text-on-surface-variant mt-3 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-xs">lock</span> Secured and encrypted transaction
+                            </p>
+</form>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full md:hidden rounded-t-xl shadow-lg border-t border-outline-variant bg-surface z-50 flex justify-around items-center px-4 py-3 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-highest tap-highlight-transparent active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md-mobile mt-1 text-xs">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-highest tap-highlight-transparent active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-label-md text-label-md-mobile mt-1 text-xs">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-highest tap-highlight-transparent active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="inventory">inventory</span>
+<span class="font-label-md text-label-md-mobile mt-1 text-xs">Stock</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 tap-highlight-transparent active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet" data-weight="fill" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-label-md text-label-md-mobile mt-1 text-xs font-bold">Pay</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-container-highest tap-highlight-transparent active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<span class="font-label-md text-label-md-mobile mt-1 text-xs">More</span>
+</a>
+</nav>
+</body></html>

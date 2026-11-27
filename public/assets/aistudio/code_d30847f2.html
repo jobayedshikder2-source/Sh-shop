@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AmarStore - Bangladesh E-commerce</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from instructions -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#e8e8ea",
+                      "surface-container": "#eeeef0",
+                      "on-tertiary-fixed-variant": "#474649",
+                      "on-primary-container": "#92e7c3",
+                      "surface": "#f9f9fb",
+                      "secondary-fixed": "#ffdbcb",
+                      "outline-variant": "#bec9c2",
+                      "on-error-container": "#93000a",
+                      "surface-bright": "#f9f9fb",
+                      "primary-container": "#006a4e",
+                      "surface-tint": "#046c50",
+                      "surface-container-low": "#f3f3f5",
+                      "surface-dim": "#d9dadc",
+                      "tertiary-fixed": "#e4e2e4",
+                      "on-secondary-fixed": "#341100",
+                      "surface-variant": "#e2e2e4",
+                      "tertiary-container": "#5d5c5e",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#ffb691",
+                      "on-surface": "#1a1c1d",
+                      "on-primary-fixed-variant": "#00513b",
+                      "on-tertiary-fixed": "#1b1b1d",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#9ef4d0",
+                      "secondary-container": "#fe7b29",
+                      "surface-container-highest": "#e2e2e4",
+                      "background": "#f9f9fb",
+                      "primary-fixed-dim": "#83d7b4",
+                      "primary": "#00503a",
+                      "inverse-surface": "#2f3132",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "tertiary": "#454547",
+                      "on-surface-variant": "#3f4944",
+                      "inverse-on-surface": "#f0f0f2",
+                      "inverse-primary": "#83d7b4",
+                      "error": "#ba1a1a",
+                      "outline": "#6f7a73",
+                      "on-secondary-container": "#602600",
+                      "on-tertiary-container": "#d7d5d7",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed-dim": "#c8c6c8",
+                      "on-secondary-fixed-variant": "#793100",
+                      "secondary": "#9e4300",
+                      "on-primary-fixed": "#002116",
+                      "on-background": "#1a1c1d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "margin-desktop": "40px",
+                      "container-max": "1280px",
+                      "margin-mobile": "16px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "price-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                      "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                      "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                      "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                      "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                      "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                      "price-lg": ["20px", { "lineHeight": "24px", "fontWeight": "700" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Ambient shadows */
+        .shadow-ambient-low {
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.05);
+        }
+        .shadow-ambient-high {
+            box-shadow: 0px 8px 24px rgba(0,0,0,0.08);
+        }
+        
+        /* Smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f9f9fb;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #bec9c2;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00503a;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md font-body-md antialiased flex flex-col min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="bg-surface shadow-ambient-high w-full top-0 sticky z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16">
+<!-- Brand Logo -->
+<div class="font-headline-md text-headline-md font-bold text-primary flex-shrink-0">
+            AmarStore
+        </div>
+<!-- Desktop Nav Links -->
+<nav class="hidden md:flex gap-gutter items-center mx-auto">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Electronics</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Fashion</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Grocery</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Deals</a>
+</nav>
+<!-- Search and Actions -->
+<div class="flex items-center gap-base">
+<!-- Search Bar (Desktop) -->
+<div class="hidden md:flex items-center relative mr-4">
+<input class="w-64 pl-4 pr-10 py-2 bg-surface-container-low border border-outline-variant rounded-full font-body-md text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Search products..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 text-on-surface-variant" data-icon="search">search</span>
+</div>
+<!-- Trailing Icons -->
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant active:scale-95 duration-150 relative">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-secondary-container rounded-full"></span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto pb-24 md:pb-12 pt-8">
+<!-- Hero Section (Bento Grid Style) -->
+<section class="px-margin-mobile md:px-margin-desktop mb-12">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-base md:gap-gutter h-[400px] md:h-[500px]">
+<!-- Main Promo -->
+<div class="col-span-1 md:col-span-8 bg-surface-container-low rounded-xl overflow-hidden relative shadow-ambient-low group">
+<div class="bg-cover bg-center w-full h-full absolute inset-0 z-0 transition-transform duration-700 group-hover:scale-105" data-alt="A vibrant, high-energy promotional banner for a 'Boishakhi Sale' or 'Eid Collection' in a modern e-commerce setting. Featuring rich corporate green and solar orange accents, high contrast lighting, and culturally relevant subtle geometric patterns in the background. High quality product photography mixed with modern typography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCng5M2hGUtfM8vBzgOCOjBTlYVtK_Xm0n4vVwUboAe_2JnO7qTSbmF6wWk8s6CD-tHx059CFMLCrJHlQKcBAI-N2IKyMtr13BbD7zRs5V0AjXtnnQFnr7hdFlP5tgl0-iwaPqlDkI3pyExqtUdAYbqe8VLzJ50xtk_1dbTQRR6BQNVHP53Nk3_ErgLd1AkYlfqB9zX5c88Nle_kCKrs0lEof2kxyj0Ixz1XSUfcxuOYUEWtz_38F0e')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background/90 via-background/50 to-transparent z-10 p-8 flex flex-col justify-center">
+<span class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container font-label-md text-label-md rounded-full w-max mb-4">Eid Collection 2024</span>
+<h1 class="font-display-lg text-display-lg text-primary mb-4 max-w-md">Celebrate with Elegance</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-md">Discover premium fashion and electronics with up to 50% off. Exclusively on AmarStore.</p>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-lg font-label-md text-label-md w-max hover:bg-surface-tint transition-colors shadow-ambient-low">Shop Now</button>
+</div>
+</div>
+<!-- Side Promos -->
+<div class="hidden md:flex flex-col col-span-4 gap-gutter h-full">
+<div class="flex-1 bg-surface-container-low rounded-xl relative overflow-hidden shadow-ambient-low group">
+<div class="bg-cover bg-center w-full h-full absolute inset-0 z-0 transition-transform duration-700 group-hover:scale-105" data-alt="A clean, modern product shot of high-end consumer electronics like smartphones or smartwatches on a pristine white surface with soft ambient shadows. Corporate modern aesthetic with a hint of Bangladesh green in the lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAgEk7ex2NEWseSvpsjurhFpBLy6dHdkVw-nxm6LqApfAHFgkStaqeOlDSwfFyN9RUpTelnb8930gBdCbonGD4HHSXx5Z7jMS29P_Si4J92xLBzwx4IHIVkKxYOyEDblpR6qD-1VHGpHrEWm0jgK87BWcnhF3EQdhsUgNZfUfWXwFK0y5bvacqnErb8mGK-tfFcImL1vPg6sXmIzxQ8Hftiuz4OQE3cO0SXrQY5YJxmHqsJ80KOm2eI')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent z-10 p-6 flex flex-col justify-end">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">New Arrivals</h3>
+<a class="font-label-md text-label-md text-primary flex items-center gap-1 hover:underline" href="#">Explore Tech <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span></a>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-xl relative overflow-hidden shadow-ambient-low group">
+<div class="bg-cover bg-center w-full h-full absolute inset-0 z-0 transition-transform duration-700 group-hover:scale-105" data-alt="A stylized flat lay of premium grocery and pantry items commonly found in a Bangladeshi household, arranged neatly on a modern kitchen counter. Bright, clear lighting, tactile textures, professional e-commerce style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB6qfs84e8fkP0RQoepwB36btwdd3ttPrWlAPGnv_ei-Ai6jVawRqiEDg2nBV9o72pbjgXZwJ_ihI40YNLDL3hMvs9cN_BUwAEUxKZ-65SjxMgl3z1xZqV7pUjkfXNiy5HVyiLffoj_cENPSjtwFQK5FEaxfO_e7YaqqShfSrcCL9uP7qjGX0zSGRiIbKxBIhQgJjxkpVdqCH6WabSG9UyPYYxkjppQJLP28tTy36wlC2L2Cd-FdKUh')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent z-10 p-6 flex flex-col justify-end">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Daily Grocery</h3>
+<a class="font-label-md text-label-md text-primary flex items-center gap-1 hover:underline" href="#">Stock Up <span class="material-symbols-outlined text-[16px]" data-icon="arrow_forward">arrow_forward</span></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Badges -->
+<section class="px-margin-mobile md:px-margin-desktop mb-16">
+<div class="bg-surface-container rounded-xl p-6 shadow-ambient-low grid grid-cols-2 md:grid-cols-4 gap-base">
+<div class="flex items-center gap-4 justify-center p-2 border-r border-outline-variant/30">
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="local_shipping">local_shipping</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Free Shipping</div>
+<div class="text-[12px] text-on-surface-variant">On orders over ৳1000</div>
+</div>
+</div>
+<div class="flex items-center gap-4 justify-center p-2 border-r border-outline-variant/30 hidden md:flex">
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="payments">payments</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Cash on Delivery</div>
+<div class="text-[12px] text-on-surface-variant">Available nationwide</div>
+</div>
+</div>
+<div class="flex items-center gap-4 justify-center p-2 border-r border-outline-variant/30">
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="verified">verified</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface">100% Genuine</div>
+<div class="text-[12px] text-on-surface-variant">Authentic products</div>
+</div>
+</div>
+<div class="flex items-center gap-4 justify-center p-2">
+<span class="material-symbols-outlined text-3xl text-primary" data-icon="support_agent">support_agent</span>
+<div>
+<div class="font-label-md text-label-md text-on-surface">24/7 Support</div>
+<div class="text-[12px] text-on-surface-variant">Dedicated local team</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Trending Products Grid -->
+<section class="px-margin-mobile md:px-margin-desktop mb-16">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Trending in Bangladesh</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Top picks for you this week.</p>
+</div>
+<a class="font-label-md text-label-md text-primary hover:underline hidden md:block" href="#">View All</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-gutter">
+<!-- Product Card 1 -->
+<div class="bg-surface rounded-lg shadow-ambient-low overflow-hidden hover:shadow-ambient-high transition-shadow duration-300 flex flex-col group">
+<div class="relative aspect-square bg-surface-container-low p-4">
+<img class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" data-alt="A sleek, modern smartphone hovering slightly above a clean grey surface. Corporate e-commerce style, clear lighting, emphasizing the phone's thin profile and vibrant screen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAth4tgkU0g_nKbMuxX_TVkDuZkVDg4SF-2TOQMLwj_ogZQLqsyg0c3-dKZB_EclHZng2McRbWDSZ24NONmYG_7AItzMujeN3s49dgOwf7vBUBNkICZZV143Zxk8OFZvq9V9TwjPu9xwu_7jyfAn74AljgOSaeIKpQsSMRej8ZRfmn-15tgIIIBx0pD6Dg5duMk-xY3XOwtaTCk87f-YwPfi10M7nXejPSqPZPwGKPxQeqjExdRHC12"/>
+<div class="absolute top-2 left-2 bg-secondary-container text-on-secondary-container text-[12px] font-bold px-2 py-1 rounded">New</div>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<h3 class="font-body-md text-body-md text-on-surface line-clamp-2 mb-1">Galaxy S23 Ultra 256GB - Phantom Black</h3>
+<div class="font-price-lg text-price-lg text-primary mt-auto mb-3">৳ 135,000</div>
+<button class="w-full bg-secondary-container text-on-secondary-container font-label-md text-label-md py-2 rounded flex items-center justify-center gap-2 hover:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="add_shopping_cart">add_shopping_cart</span> Add
+                        </button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface rounded-lg shadow-ambient-low overflow-hidden hover:shadow-ambient-high transition-shadow duration-300 flex flex-col group">
+<div class="relative aspect-square bg-surface-container-low p-4">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A stylish, traditional yet modern Kurti or Panjabi displayed flat on a clean background. High quality fabric texture visible, vibrant colors suitable for a Bangladeshi festival, professional e-commerce lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf11bAAYB1GCMwhHzt4TykPxd0d2Uqt8vvI86uqyaSJzywo6ZnE7VziLi9Jf5_eCpOr2fVueXFwx3a6Mfa_WrpfDzTwQmHdvdDBMqkb1E7K9-yEiXSkQQn_56frfPKoNhyMI0QPcccO9F3PvGm1NcYBseLkXcVtfdqV0GJPwJ6YmzPfJ6RIkqPX8klUsluuwG9MZ8Xs_slqU4n4uWjsG8J4f9QCj2l_D4ATzvoARZLYr3Q0QwlLAuj"/>
+<div class="absolute top-2 left-2 bg-error text-on-error text-[12px] font-bold px-2 py-1 rounded">-20%</div>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<h3 class="font-body-md text-body-md text-on-surface line-clamp-2 mb-1">Premium Silk Panjabi - Navy Blue</h3>
+<div class="flex items-baseline gap-2 mt-auto mb-3">
+<span class="font-price-lg text-price-lg text-primary">৳ 3,200</span>
+<span class="text-[14px] text-on-surface-variant line-through">৳ 4,000</span>
+</div>
+<button class="w-full bg-secondary-container text-on-secondary-container font-label-md text-label-md py-2 rounded flex items-center justify-center gap-2 hover:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="add_shopping_cart">add_shopping_cart</span> Add
+                        </button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-surface rounded-lg shadow-ambient-low overflow-hidden hover:shadow-ambient-high transition-shadow duration-300 flex flex-col group">
+<div class="relative aspect-square bg-surface-container-low p-4">
+<img class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" data-alt="A high-end smart TV displayed on a sleek, minimalist TV stand against a light grey wall. The screen shows a vibrant, high-contrast abstract image. Corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBGZUv1_fXZlp7fDwoeK_OeLk37x7V3MXZdOsKeLivL_BEYIHSw8v-Bs8NxTIYkXPFln4Vn5kH6kDSL9N1T6h1hsu0xcaCcXRE7xDHKuOKp5m40ku2f_GKavIgSyTGQpNw3bWODZnnZlYZ4wGOSLlbrU5ThLxXpoYbW4QNrL-H0hUZChm8BEKZciA_td5yIrAqVLASoDo43unaYoLKiKGp1EtEjKAqHNbMB1gnoL9hNYR2gckB1xcH"/>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<h3 class="font-body-md text-body-md text-on-surface line-clamp-2 mb-1">Sony Bravia 55" 4K HDR Smart TV</h3>
+<div class="font-price-lg text-price-lg text-primary mt-auto mb-3">৳ 75,500</div>
+<button class="w-full bg-surface-container text-on-surface font-label-md text-label-md py-2 rounded flex items-center justify-center gap-2 hover:bg-outline-variant transition-colors">
+                            View Details
+                        </button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-surface rounded-lg shadow-ambient-low overflow-hidden hover:shadow-ambient-high transition-shadow duration-300 flex flex-col group hidden md:flex">
+<div class="relative aspect-square bg-surface-container-low p-4">
+<img class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" data-alt="A modern, high-quality blender or kitchen appliance placed on a pristine granite countertop. Soft, professional e-commerce lighting emphasizing the product's sleek design and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9cdQa3zNSNudoUg_y8WEH6ODcBvZUUFQKSVeXFX0re9NeBsjaykfL0vQIDxxuCOXmaWifV4YQZ8v_2Gq2YVzH9_VFgTWXZoIWJQDnrJpFrggt2N7wopgEAN65g6ZeIs8lQ80NHp43hHqictCCa59ISWajfK1YzX-Zy64UsFU8dal9oGlNyMnljhvtxwX_JMwQGuAigoWjTjrtd5s5eagQ-6DGyWSwyfzXSV5dLWzXoUOqHR1oGCnB"/>
+</div>
+<div class="p-4 flex flex-col flex-grow">
+<h3 class="font-body-md text-body-md text-on-surface line-clamp-2 mb-1">Philips Daily Collection Blender 700W</h3>
+<div class="font-price-lg text-price-lg text-primary mt-auto mb-3">৳ 4,850</div>
+<button class="w-full bg-secondary-container text-on-secondary-container font-label-md text-label-md py-2 rounded flex items-center justify-center gap-2 hover:bg-secondary transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="add_shopping_cart">add_shopping_cart</span> Add
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 md:hidden bg-surface shadow-[0_-4px_12px_rgba(0,0,0,0.05)] z-50">
+<!-- Active Tab: Home -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="home" data-weight="fill">home</span>
+<span class="font-label-md text-label-md mt-1 text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-xl px-3 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span class="font-label-md text-label-md mt-1 text-[10px]">Categories</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-xl px-3 py-1 active:scale-90 transition-transform relative" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="absolute top-1 right-2 w-2 h-2 bg-secondary-container rounded-full"></span>
+<span class="font-label-md text-label-md mt-1 text-[10px]">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-xl px-3 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md mt-1 text-[10px]">Account</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest full-width mt-auto">
+<div class="hidden md:grid grid-cols-4 gap-gutter px-margin-desktop py-12 max-w-container-max mx-auto">
+<!-- Brand Column -->
+<div class="flex flex-col gap-4">
+<div class="font-headline-md text-headline-md text-primary">AmarStore</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Your reliable e-commerce partner in Bangladesh. Quality products, fast delivery.</p>
+</div>
+<!-- Quick Links -->
+<div class="flex flex-col gap-2">
+<h4 class="font-label-md text-label-md text-on-surface mb-2 font-bold">Company</h4>
+<a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-primary hover:underline transition-all" href="#">About Us</a>
+<a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-primary hover:underline transition-all" href="#">Warranty Policy</a>
+<a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-primary hover:underline transition-all" href="#">Returns</a>
+</div>
+<!-- Payment & Support -->
+<div class="flex flex-col gap-2">
+<h4 class="font-label-md text-label-md text-on-surface mb-2 font-bold">Support &amp; Payment</h4>
+<a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-primary hover:underline transition-all" href="#">bKash Payment</a>
+<a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-primary hover:underline transition-all" href="#">Nagad Support</a>
+<a class="font-body-md text-body-md text-on-tertiary-fixed-variant hover:text-primary hover:underline transition-all" href="#">Contact Us</a>
+</div>
+<!-- Copyright -->
+<div class="flex flex-col justify-end gap-2 text-right">
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant">© 2024 AmarStore Bangladesh. All Rights Reserved.</p>
+</div>
+</div>
+<!-- Mobile Simple Footer -->
+<div class="md:hidden px-margin-mobile py-8 pb-24 text-center border-t border-surface-variant">
+<div class="font-headline-md text-headline-md text-primary mb-2">AmarStore</div>
+<p class="font-body-md text-body-md text-on-tertiary-fixed-variant text-sm">© 2024 AmarStore Bangladesh. All Rights Reserved.</p>
+</div>
+</footer>
+</body></html>

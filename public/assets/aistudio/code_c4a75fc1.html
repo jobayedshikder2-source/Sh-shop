@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout - AmarStore</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#e8e8ea",
+                      "surface-container": "#eeeef0",
+                      "on-tertiary-fixed-variant": "#474649",
+                      "on-primary-container": "#92e7c3",
+                      "surface": "#f9f9fb",
+                      "secondary-fixed": "#ffdbcb",
+                      "outline-variant": "#bec9c2",
+                      "on-error-container": "#93000a",
+                      "surface-bright": "#f9f9fb",
+                      "primary-container": "#006a4e",
+                      "surface-tint": "#046c50",
+                      "surface-container-low": "#f3f3f5",
+                      "surface-dim": "#d9dadc",
+                      "tertiary-fixed": "#e4e2e4",
+                      "on-secondary-fixed": "#341100",
+                      "surface-variant": "#e2e2e4",
+                      "tertiary-container": "#5d5c5e",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#ffb691",
+                      "on-surface": "#1a1c1d",
+                      "on-primary-fixed-variant": "#00513b",
+                      "on-tertiary-fixed": "#1b1b1d",
+                      "on-error": "#ffffff",
+                      "primary-fixed": "#9ef4d0",
+                      "secondary-container": "#fe7b29",
+                      "surface-container-highest": "#e2e2e4",
+                      "background": "#f9f9fb",
+                      "primary-fixed-dim": "#83d7b4",
+                      "primary": "#00503a",
+                      "inverse-surface": "#2f3132",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "tertiary": "#454547",
+                      "on-surface-variant": "#3f4944",
+                      "inverse-on-surface": "#f0f0f2",
+                      "inverse-primary": "#83d7b4",
+                      "error": "#ba1a1a",
+                      "outline": "#6f7a73",
+                      "on-secondary-container": "#602600",
+                      "on-tertiary-container": "#d7d5d7",
+                      "error-container": "#ffdad6",
+                      "tertiary-fixed-dim": "#c8c6c8",
+                      "on-secondary-fixed-variant": "#793100",
+                      "secondary": "#9e4300",
+                      "on-primary-fixed": "#002116",
+                      "on-background": "#1a1c1d"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "margin-desktop": "40px",
+                      "container-max": "1280px",
+                      "margin-mobile": "16px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "price-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "price-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar (Transactional - Usually suppressed, but simplified for Checkout context) -->
+<header class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 z-50 bg-surface shadow-md border-b border-surface-variant">
+<div class="font-headline-md text-headline-md font-bold text-primary">AmarStore</div>
+<div class="flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined mr-2">lock</span>
+<span class="font-label-md text-label-md">Secure Checkout</span>
+</div>
+</header>
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-12">
+<div class="mb-8">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-2">Checkout</h1>
+<p class="text-on-surface-variant font-body-md">Complete your purchase securely.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Shipping & Payment -->
+<div class="lg:col-span-8 flex flex-col gap-8">
+<!-- Shipping Information -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] p-6 md:p-8 border border-surface-variant">
+<div class="flex items-center mb-6">
+<span class="material-symbols-outlined text-primary mr-3 text-2xl">local_shipping</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Shipping Address</h2>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="col-span-1 md:col-span-2 flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="fullName">Full Name</label>
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md" id="fullName" placeholder="Enter your full name" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="phone">Phone Number</label>
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md" id="phone" placeholder="+880 1XXX-XXXXXX" type="tel"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="district">District</label>
+<select class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-on-surface" id="district">
+<option disabled="" selected="" value="">Select District</option>
+<option value="dhaka">Dhaka</option>
+<option value="chattogram">Chattogram</option>
+<option value="sylhet">Sylhet</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="thana">Thana / Upazila</label>
+<select class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md text-on-surface" id="thana">
+<option disabled="" selected="" value="">Select Thana</option>
+<option value="gulshan">Gulshan</option>
+<option value="banani">Banani</option>
+<option value="dhanmondi">Dhanmondi</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="area">Area / Village</label>
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md" id="area" placeholder="Enter area name" type="text"/>
+</div>
+<div class="col-span-1 md:col-span-2 flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="address">Detailed Address</label>
+<textarea class="w-full px-4 py-3 rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors font-body-md resize-none" id="address" placeholder="House/Apartment No, Road No, Block, etc." rows="3"></textarea>
+</div>
+</form>
+</section>
+<!-- Payment Method -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] p-6 md:p-8 border border-surface-variant">
+<div class="flex items-center mb-6">
+<span class="material-symbols-outlined text-primary mr-3 text-2xl">payments</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Payment Method</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- bKash -->
+<label class="relative flex items-center p-4 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary-container/10">
+<input class="peer sr-only" name="payment_method" type="radio" value="bkash"/>
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant mr-4 flex items-center justify-center peer-checked:border-primary">
+<div class="w-2.5 h-2.5 rounded-full bg-primary scale-0 peer-checked:scale-100 transition-transform"></div>
+</div>
+<div class="flex items-center justify-between w-full">
+<span class="font-body-md font-semibold text-on-surface">bKash</span>
+<div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center">
+<span class="font-bold text-pink-600">bKash</span>
+</div>
+</div>
+</label>
+<!-- Nagad -->
+<label class="relative flex items-center p-4 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary-container/10">
+<input class="peer sr-only" name="payment_method" type="radio" value="nagad"/>
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant mr-4 flex items-center justify-center peer-checked:border-primary">
+<div class="w-2.5 h-2.5 rounded-full bg-primary scale-0 peer-checked:scale-100 transition-transform"></div>
+</div>
+<div class="flex items-center justify-between w-full">
+<span class="font-body-md font-semibold text-on-surface">Nagad</span>
+<div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-orange-500 font-bold">
+                                    Nagad
+                                </div>
+</div>
+</label>
+<!-- Rocket -->
+<label class="relative flex items-center p-4 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary-container/10">
+<input class="peer sr-only" name="payment_method" type="radio" value="rocket"/>
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant mr-4 flex items-center justify-center peer-checked:border-primary">
+<div class="w-2.5 h-2.5 rounded-full bg-primary scale-0 peer-checked:scale-100 transition-transform"></div>
+</div>
+<div class="flex items-center justify-between w-full">
+<span class="font-body-md font-semibold text-on-surface">Rocket</span>
+<div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-purple-600 font-bold">
+                                    Rocket
+                                </div>
+</div>
+</label>
+<!-- Cash on Delivery -->
+<label class="relative flex items-center p-4 border border-outline-variant rounded-lg cursor-pointer hover:bg-surface-container-low transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary-container/10">
+<input checked="" class="peer sr-only" name="payment_method" type="radio" value="cod"/>
+<div class="w-5 h-5 rounded-full border-2 border-outline-variant mr-4 flex items-center justify-center peer-checked:border-primary">
+<div class="w-2.5 h-2.5 rounded-full bg-primary scale-0 peer-checked:scale-100 transition-transform"></div>
+</div>
+<div class="flex items-center justify-between w-full">
+<span class="font-body-md font-semibold text-on-surface">Cash on Delivery</span>
+<span class="material-symbols-outlined text-on-surface-variant">local_atm</span>
+</div>
+</label>
+</div>
+</section>
+</div>
+<!-- Right Column: Order Summary -->
+<div class="lg:col-span-4">
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.08)] p-6 sticky top-24 border border-surface-variant">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6 pb-4 border-b border-surface-variant">Order Summary</h2>
+<!-- Items -->
+<div class="flex flex-col gap-4 mb-6 pb-6 border-b border-surface-variant">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover rounded" data-alt="A small thumbnail image of a modern smartphone on a clean white background, studio lighting, high resolution product photography, vibrant colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5emibvv6uVtFwP2MIOxOVaASGu9U64FB_wcxEgcaKyu38sytPWdkbwX02_hQ5fV9YWPC1CGhJqJn4OZm3VFDlYfgWW5xjVxTBVKxFBHiYR9LxelAnUKtPPPpUccKU01M2UimqIgN6kDaMYRraZ2HYVD6xq-uGt1SBEF6NUPGRcdSb58yi4blcLEnpwKZydU5BUGh_p4n4OLnY75epsHRYYhmrmKRhr8cC8U-VAs-y5-h0fxxJkygN"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface truncate w-32">Smartphone X Pro</span>
+<span class="text-xs text-on-surface-variant">Qty: 1</span>
+</div>
+</div>
+<span class="font-body-md text-on-surface">৳ 45,000</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover rounded" data-alt="A small thumbnail image of a stylish black leather wallet on a wooden texture background, soft natural lighting, high end ecommerce product shot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgYzDbc6mYokvqt10fJKbjw3tUycSLnDoH-ZuprBAz0hfIbPQt-Ii3vj9BaFy0QQzmOA3sWc4O9S8QKQHTl5uDxkv3Pooj7g33TODrb7-llggIx3s9EGOuY_VM-zevK398CNG8m1RA3ZMb4dcRvvQcmdesp7D2jvmXK366D0KMXwUV8iXZzOmjiw4bkEwjv20ciYv6efHnhxRzkb54kIQrc8l7-t2tIpqLZIPVIO_7F_dpH6rpaZ_C"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface truncate w-32">Leather Wallet</span>
+<span class="text-xs text-on-surface-variant">Qty: 2</span>
+</div>
+</div>
+<span class="font-body-md text-on-surface">৳ 2,400</span>
+</div>
+</div>
+<!-- Calculation -->
+<div class="flex flex-col gap-3 mb-6">
+<div class="flex justify-between text-on-surface-variant font-body-md">
+<span>Subtotal</span>
+<span>৳ 47,400</span>
+</div>
+<div class="flex justify-between text-on-surface-variant font-body-md">
+<span>Delivery Fee</span>
+<span>৳ 120</span>
+</div>
+</div>
+<div class="flex justify-between items-center mb-8 pt-4 border-t border-surface-variant">
+<span class="font-headline-md text-headline-md text-on-surface">Total</span>
+<span class="font-price-lg text-price-lg text-secondary">৳ 47,520</span>
+</div>
+<button class="w-full bg-secondary text-on-secondary font-label-md text-label-md py-4 rounded-lg flex items-center justify-center gap-2 hover:bg-opacity-90 active:scale-[0.98] transition-all">
+                        Place Order
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<!-- Trust Badges -->
+<div class="mt-6 flex flex-col items-center gap-2 opacity-70">
+<div class="flex items-center gap-2 text-on-surface-variant text-xs">
+<span class="material-symbols-outlined text-sm text-primary">verified_user</span>
+                            100% Secure Payment
+                        </div>
+<div class="text-[10px] text-outline text-center uppercase tracking-widest mt-2">
+                            Secured by SSLCOMMERZ
+                        </div>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex items-center gap-1 text-on-surface-variant text-[10px] uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm text-primary">g_shield</span>
+    Google
+  </div>
+<div class="flex items-center gap-1 text-on-surface-variant text-[10px] uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm text-secondary">local_fire_department</span>
+    Firebase
+  </div>
+</div></div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer (Suppressed on transactional page to keep focus, just minimal copyright) -->
+<footer class="py-6 text-center text-on-surface-variant text-sm mt-auto">
+        © 2024 AmarStore Bangladesh. All Rights Reserved.
+    </footer>
+</body></html>

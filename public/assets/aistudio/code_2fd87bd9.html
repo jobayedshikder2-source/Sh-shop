@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AmarStore - Smartphone Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#e8e8ea",
+                    "surface-container": "#eeeef0",
+                    "on-tertiary-fixed-variant": "#474649",
+                    "on-primary-container": "#92e7c3",
+                    "surface": "#f9f9fb",
+                    "secondary-fixed": "#ffdbcb",
+                    "outline-variant": "#bec9c2",
+                    "on-error-container": "#93000a",
+                    "surface-bright": "#f9f9fb",
+                    "primary-container": "#006a4e",
+                    "surface-tint": "#046c50",
+                    "surface-container-low": "#f3f3f5",
+                    "surface-dim": "#d9dadc",
+                    "tertiary-fixed": "#e4e2e4",
+                    "on-secondary-fixed": "#341100",
+                    "surface-variant": "#e2e2e4",
+                    "tertiary-container": "#5d5c5e",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#ffb691",
+                    "on-surface": "#1a1c1d",
+                    "on-primary-fixed-variant": "#00513b",
+                    "on-tertiary-fixed": "#1b1b1d",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#9ef4d0",
+                    "secondary-container": "#fe7b29",
+                    "surface-container-highest": "#e2e2e4",
+                    "background": "#f9f9fb",
+                    "primary-fixed-dim": "#83d7b4",
+                    "primary": "#00503a",
+                    "inverse-surface": "#2f3132",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#454547",
+                    "on-surface-variant": "#3f4944",
+                    "inverse-on-surface": "#f0f0f2",
+                    "inverse-primary": "#83d7b4",
+                    "error": "#ba1a1a",
+                    "outline": "#6f7a73",
+                    "on-secondary-container": "#602600",
+                    "on-tertiary-container": "#d7d5d7",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed-dim": "#c8c6c8",
+                    "on-secondary-fixed-variant": "#793100",
+                    "secondary": "#9e4300",
+                    "on-primary-fixed": "#002116",
+                    "on-background": "#1a1c1d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "margin-desktop": "40px",
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "price-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "price-lg": ["20px", {"lineHeight": "24px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #f9f9fb; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-background text-primary dark:text-primary-fixed-dim font-body-md text-body-md docked full-width top-0 sticky shadow-md flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 z-50">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">AmarStore</span>
+</div>
+<nav class="hidden md:flex gap-6">
+<a class="text-primary font-bold border-b-2 border-secondary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-150 py-4" href="#">Electronics</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-150 py-4" href="#">Fashion</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-150 py-4" href="#">Grocery</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-150 py-4" href="#">Deals</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex relative text-on-surface-variant">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low rounded-full border-none focus:ring-2 focus:ring-primary text-body-md" placeholder="Search products..." type="text"/>
+</div>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors"><span class="material-symbols-outlined">shopping_cart</span></button>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors hidden md:block"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors hidden md:block"><span class="material-symbols-outlined">person</span></button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 md:py-12">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 text-label-md text-on-surface-variant mb-6">
+<a class="hover:text-primary" href="#">Home</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<a class="hover:text-primary" href="#">Electronics</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-on-surface">Smartphones</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Product Gallery (Left) -->
+<div class="lg:col-span-6 flex flex-col gap-4">
+<div class="w-full aspect-square bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] overflow-hidden relative group cursor-crosshair">
+<img class="w-full h-full object-cover" data-alt="A sleek, modern high-end smartphone shown in a dynamic isometric angle. The device has a large, edge-to-edge glossy display reflecting soft studio lighting. It features a premium metallic finish in a deep midnight blue color. The background is a crisp, bright white studio setting, emphasizing the corporate modern and vibrant aesthetic of the e-commerce platform. High-contrast details highlight the camera module and polished edges." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAphWzikXb6LTRw4K4EFk5OO_ew_zdl-a9u8PbDHod7AhgH4bccxMiuViS2KlQISG_JJGQbe_frWlOoBVO33hEBfoaQ2A0TEf2QovI5qQ0ELar8Yhe-YpRVj24SBnArvWaaw3VLW1InQg733_a_sVyGaHod-Zzs_LGPU2k2MB-BPDFoiGXxHwYJLhzx7iYIxs3gwyZghcXaIsuwsYhJxhyTomm-Q0aw-Lm1J0ghT0BkSjSTqJpU1sFV"/>
+<!-- Chip -->
+<div class="absolute top-4 left-4 bg-secondary-fixed text-on-secondary-fixed px-3 py-1 rounded-full font-label-md">Best Seller</div>
+</div>
+<!-- Thumbnails -->
+<div class="grid grid-cols-5 gap-2 md:gap-4">
+<button class="aspect-square bg-surface-container-lowest rounded-lg border-2 border-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up of the front display of the midnight blue smartphone, showing a vibrant, colorful abstract wallpaper. The screen is bright and clear, reflecting a modern light-mode aesthetic. High quality e-commerce product photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYJPZNTTxd5LQSfa_l2RUEKheEPVEVTgoOrWeQkXo2D6n2IZ8IDRygrWPNNYSI38kf0z_0Hjv9bLMUnOIZenc4v6uXoU5qalX4ELq4EvnbrxBMshiQRTqYLWLPVukpCNe5eOCktINQV04p0UfVb472ZOrSWeI-8vULjWr_YZ8HIeVosO0NCifecxxNgoFLYuQ151Gx0WRyHi6iQbFDUwERa8Fe9_hhfZRuYRy4GZt_IbW0nyVIGgsG"/>
+</button>
+<button class="aspect-square bg-surface-container-lowest rounded-lg border-2 border-transparent hover:border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up of the rear camera module of the midnight blue smartphone, highlighting the multiple lenses and flash. The metallic texture of the back panel is visible, lit by soft, professional studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwNe671S8fFxsZaEYwhoSMdXHZYRTYpfGfSjsy47oZfi9grBqMgDGON0Mfo3Xx4N5G-xtRLFzVBuWYItIFRCIw6H_zvRo5gyPVFNStJplpSa9v_5LdGee4T-ZPH3FO1idhk6ZIX9u4x8Sv5CghS-giPK07FjL0UBYqa34SY2lZ_pDNYfyixu4_RpDvT7ngdibTBE0sp9d4e21djTGYS-UPZVyGObA5qdea0qH0jyrvgsSrwyzrNKP7"/>
+</button>
+<button class="aspect-square bg-surface-container-lowest rounded-lg border-2 border-transparent hover:border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Side profile of the midnight blue smartphone, showing its slim design and the placement of volume and power buttons. The polished metallic frame catches the light, set against a pristine white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaMiM3Q2S7HMkC8klcI4oHmkhda2x8LugEyvcbVaEy73s69gIRddVSST9f0Oiz_rRPfrOaykipn4rI5B0rRqPdYeI1ypD9FXF4ahRZeI_FJ0QLKDpUtIVKqpek1qW1J5xsOL9Pa7MqQLBV7v86Mn4s7ClhK-JXAn6HiSeWtaNs42RXtFxFmyWqZ-fUMB494jkf3liUVO58BimGhjFVaBrBTxvJndoILbxbvf0EWlrsUJkthdvAsYel"/>
+</button>
+<button class="aspect-square bg-surface-container-lowest rounded-lg border-2 border-transparent hover:border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="The midnight blue smartphone held in a hand to show scale, with the screen displaying a smooth, fast-scrolling interface. The lighting is bright and modern, consistent with a professional, trustworthy e-commerce environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0gV3ljyVY6iz4qYy-axBrbk9boMOl8yO47FFWKdyW2HNChvup9cFfKwZ4bLt0iZV04lh_wWZmLx9o0lWkg09xvohSV_7DHGbGV-LJsYI3Gzl2z7zJeJwH9Ko06X6mZ94vBIth2E3mih89L-tRScsmkT1s_6Lhygw-AN95VsKL22Lptw-Ck4E86Fg8OUkDsGLsxYbV5xU3x4sp2xyDYqsuy8t7RLhFqh1ZD23aj288qG-4MZaRT3Tc"/>
+</button>
+<button class="aspect-square bg-surface-container-lowest rounded-lg border-2 border-transparent hover:border-outline-variant overflow-hidden flex items-center justify-center bg-surface-container">
+<span class="material-symbols-outlined text-on-surface-variant">play_circle</span>
+</button>
+</div>
+</div>
+<!-- Product Details (Right) -->
+<div class="lg:col-span-6 flex flex-col gap-6">
+<!-- Title & Rating -->
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Nexar Pro X1 - 256GB, 8GB RAM, Midnight Blue</h1>
+<div class="flex items-center gap-4 text-label-md">
+<div class="flex items-center text-[#ffb400]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined">star_half</span>
+</div>
+<span class="text-on-surface-variant underline cursor-pointer">4.8 (124 Reviews)</span>
+<span class="text-outline-variant">|</span>
+<span class="text-primary font-bold">1k+ Sold</span>
+</div>
+</div>
+<!-- Price -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-surface-variant">
+<div class="flex items-end gap-4 mb-2">
+<span class="font-display-lg text-display-lg text-secondary">৳ 45,990</span>
+<span class="font-price-lg text-price-lg text-on-surface-variant line-through mb-1">৳ 52,000</span>
+</div>
+<div class="text-label-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary">local_offer</span>
+                        Save ৳ 6,010 (11% OFF)
+                    </div>
+</div>
+<!-- Key Highlights -->
+<div class="grid grid-cols-2 gap-4">
+<div class="flex items-center gap-3 bg-primary-fixed-dim/20 p-3 rounded-lg text-on-primary-fixed-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-md text-label-md">1-Year Local Warranty</span>
+</div>
+<div class="flex items-center gap-3 bg-secondary-fixed/50 p-3 rounded-lg text-on-secondary-fixed">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-md text-label-md">Cash on Delivery Available</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-container p-3 rounded-lg text-on-surface">
+<span class="material-symbols-outlined">swap_horiz</span>
+<span class="font-label-md text-label-md">7 Days Easy Return</span>
+</div>
+<div class="flex items-center gap-3 bg-surface-container p-3 rounded-lg text-on-surface">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="font-label-md text-label-md">Fast Shipping</span>
+</div>
+</div>
+<!-- Variants -->
+<div>
+<h3 class="font-label-md text-label-md text-on-surface mb-3">Color: <span class="font-bold">Midnight Blue</span></h3>
+<div class="flex gap-3">
+<button class="w-12 h-12 rounded-full bg-[#1a2332] ring-2 ring-primary ring-offset-2 ring-offset-background"></button>
+<button class="w-12 h-12 rounded-full bg-[#e8e9eb] border border-outline-variant hover:ring-2 hover:ring-outline hover:ring-offset-2"></button>
+<button class="w-12 h-12 rounded-full bg-[#3d4246] border border-outline-variant hover:ring-2 hover:ring-outline hover:ring-offset-2"></button>
+</div>
+</div>
+<!-- Delivery Estimator -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-surface-variant flex flex-col gap-4">
+<h3 class="font-label-md text-label-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined">location_on</span> Delivery Options
+                    </h3>
+<div class="flex gap-2">
+<select class="flex-grow rounded-lg border-[#E5E5E7] text-body-md focus:border-primary focus:ring-primary bg-surface-bright">
+<option>Dhaka City</option>
+<option>Chattogram</option>
+<option>Sylhet</option>
+<option>Other District</option>
+</select>
+<button class="bg-surface-container-high text-on-surface px-4 py-2 rounded-lg font-label-md hover:bg-surface-variant transition-colors">Update</button>
+</div>
+<div class="text-body-md text-on-surface-variant flex justify-between items-center bg-surface p-3 rounded-lg">
+<span>Standard Delivery (2-3 Days)</span>
+<span class="font-bold text-on-surface">৳ 60</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row gap-4 mt-2">
+<button class="flex-1 bg-primary text-on-primary font-headline-md text-headline-md py-4 rounded-xl shadow-md hover:bg-on-primary-fixed-variant transition-colors flex items-center justify-center gap-2 active:scale-[0.98]">
+<span class="material-symbols-outlined">shopping_cart</span>
+                        Add to Cart
+                    </button>
+<button class="flex-1 bg-secondary-container text-on-primary font-headline-md text-headline-md py-4 rounded-xl shadow-md hover:bg-[#e66a20] transition-colors flex items-center justify-center gap-2 active:scale-[0.98]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                        Buy Now
+                    </button>
+</div>
+<!-- Seller Info -->
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl border border-surface-variant mt-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-variant rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">storefront</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">ElectroHub BD</h4>
+<div class="text-sm text-on-surface-variant">98% Positive Seller Ratings</div>
+</div>
+</div>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1">
+                        Visit Store <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="bg-surface dark:bg-background shadow-[0_-4px_12px_rgba(0,0,0,0.05)] fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 md:hidden z-50">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-3 py-1 hover:bg-surface-container-highest transition-transform active:scale-90 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span>Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-transform active:scale-90 font-label-md text-label-md px-3 py-1 rounded-xl" href="#">
+<span class="material-symbols-outlined">category</span>
+<span>Categories</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-transform active:scale-90 font-label-md text-label-md px-3 py-1 rounded-xl" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span>Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-transform active:scale-90 font-label-md text-label-md px-3 py-1 rounded-xl" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>Account</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-dim full-width mt-auto hidden md:grid grid-cols-4 gap-gutter px-margin-desktop py-12 max-w-container-max mx-auto w-full">
+<div class="col-span-1 flex flex-col gap-4">
+<span class="font-headline-md text-headline-md text-primary font-bold">AmarStore</span>
+<p class="text-on-surface-variant font-body-md text-body-md">© 2024 AmarStore Bangladesh. All Rights Reserved.</p>
+</div>
+<div class="col-span-1 flex flex-col gap-2">
+<h4 class="font-label-md text-label-md text-on-surface mb-2">Customer Care</h4>
+<a class="text-on-tertiary-fixed-variant hover:text-primary hover:underline transition-all font-body-md text-body-md" href="#">About Us</a>
+<a class="text-on-tertiary-fixed-variant hover:text-primary hover:underline transition-all font-body-md text-body-md" href="#">Warranty Policy</a>
+<a class="text-on-tertiary-fixed-variant hover:text-primary hover:underline transition-all font-body-md text-body-md" href="#">Returns</a>
+</div>
+<div class="col-span-1 flex flex-col gap-2">
+<h4 class="font-label-md text-label-md text-on-surface mb-2">Payment Methods</h4>
+<a class="text-on-tertiary-fixed-variant hover:text-primary hover:underline transition-all font-body-md text-body-md" href="#">bKash Payment</a>
+<a class="text-on-tertiary-fixed-variant hover:text-primary hover:underline transition-all font-body-md text-body-md" href="#">Nagad Support</a>
+</div>
+</footer>
+</body></html>

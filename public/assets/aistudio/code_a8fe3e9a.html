@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Secure Checkout - AmarStore</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#9ef4d0",
+                        "on-tertiary-fixed-variant": "#474649",
+                        "surface-container-high": "#e8e8ea",
+                        "secondary-fixed-dim": "#ffb691",
+                        "secondary-container": "#fe7b29",
+                        "surface-tint": "#046c50",
+                        "on-primary-fixed": "#002116",
+                        "on-background": "#1a1c1d",
+                        "on-secondary-container": "#602600",
+                        "inverse-surface": "#2f3132",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#793100",
+                        "surface-dim": "#d9dadc",
+                        "on-surface": "#1a1c1d",
+                        "inverse-on-surface": "#f0f0f2",
+                        "surface-bright": "#f9f9fb",
+                        "secondary-fixed": "#ffdbcb",
+                        "surface-container-low": "#f3f3f5",
+                        "outline": "#6f7a73",
+                        "secondary": "#9e4300",
+                        "background": "#f9f9fb",
+                        "surface-container": "#eeeef0",
+                        "on-tertiary-container": "#d7d5d7",
+                        "tertiary-fixed-dim": "#c8c6c8",
+                        "tertiary-container": "#5d5c5e",
+                        "on-secondary-fixed": "#341100",
+                        "on-surface-variant": "#3f4944",
+                        "outline-variant": "#bec9c2",
+                        "tertiary-fixed": "#e4e2e4",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#92e7c3",
+                        "on-primary-fixed-variant": "#00513b",
+                        "primary": "#00503a",
+                        "surface-variant": "#e2e2e4",
+                        "tertiary": "#454547",
+                        "primary-fixed-dim": "#83d7b4",
+                        "on-primary": "#ffffff",
+                        "surface": "#f9f9fb",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e2e2e4",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#83d7b4",
+                        "primary-container": "#006a4e",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#1b1b1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px",
+                        "gutter": "24px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "price-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "price-lg": ["20px", { "lineHeight": "24px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Custom scrollbar for horizontal scrolling areas if needed */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24 relative">
+<!-- TopAppBar (Transactional - Hidden Navigation Elements) -->
+<header class="bg-surface shadow-md fixed top-0 w-full z-50 flex items-center justify-between px-margin-mobile h-16 transition-transform">
+<button class="text-on-surface-variant hover:opacity-80 transition-transform active:scale-95 flex items-center justify-center p-2 -ml-2">
+<span aria-label="Go back" class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary flex-1 text-center">Secure Checkout</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-margin-mobile flex flex-col gap-6 max-w-lg mx-auto w-full">
+<!-- Shipping Address Section -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] p-5 border border-surface-variant">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Shipping Details</h2>
+</div>
+<form class="flex flex-col gap-4">
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1">Full Name</label>
+<input class="w-full border border-[#E5E5E7] rounded-lg px-4 py-3 font-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors bg-surface-bright placeholder-on-surface-variant/50" placeholder="Enter your full name" type="text"/>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1">Phone Number</label>
+<input class="w-full border border-[#E5E5E7] rounded-lg px-4 py-3 font-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors bg-surface-bright placeholder-on-surface-variant/50" placeholder="e.g. 01XXXXXXXXX" type="tel"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1">District</label>
+<div class="relative">
+<select class="w-full border border-[#E5E5E7] rounded-lg px-4 py-3 font-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors bg-surface-bright appearance-none cursor-pointer text-on-surface">
+<option disabled="" selected="" value="">Select</option>
+<option value="dhaka">Dhaka</option>
+<option value="chattogram">Chattogram</option>
+<option value="sylhet">Sylhet</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1">Thana/Area</label>
+<div class="relative">
+<select class="w-full border border-[#E5E5E7] rounded-lg px-4 py-3 font-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors bg-surface-bright appearance-none cursor-pointer text-on-surface">
+<option disabled="" selected="" value="">Select</option>
+<option value="gulshan">Gulshan</option>
+<option value="banani">Banani</option>
+<option value="dhanmondi">Dhanmondi</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<div>
+<label class="font-label-md text-label-md text-on-surface-variant block mb-1">Detailed Address</label>
+<textarea class="w-full border border-[#E5E5E7] rounded-lg px-4 py-3 font-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors bg-surface-bright placeholder-on-surface-variant/50 resize-none" placeholder="House, Road, Block, etc." rows="2"></textarea>
+</div>
+</form>
+</section>
+<!-- Payment Method Section -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] p-5 border border-surface-variant">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">payments</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Payment Method</h2>
+</div>
+<div class="flex flex-col gap-3">
+<!-- bKash -->
+<label class="flex items-center justify-between p-4 border border-[#E5E5E7] rounded-lg cursor-pointer hover:border-primary transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary-fixed/5">
+<div class="flex items-center gap-3">
+<input class="text-primary focus:ring-primary h-5 w-5 border-outline-variant" name="payment_method" type="radio" value="bkash"/>
+<span class="font-label-md text-label-md text-on-surface">bKash</span>
+</div>
+<div class="h-8 w-16 bg-surface-container rounded flex items-center justify-center">
+<span class="text-xs font-bold text-on-surface-variant">bKash</span>
+</div>
+</label>
+<!-- Nagad -->
+<label class="flex items-center justify-between p-4 border border-[#E5E5E7] rounded-lg cursor-pointer hover:border-primary transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary-fixed/5">
+<div class="flex items-center gap-3">
+<input class="text-primary focus:ring-primary h-5 w-5 border-outline-variant" name="payment_method" type="radio" value="nagad"/>
+<span class="font-label-md text-label-md text-on-surface">Nagad</span>
+</div>
+<div class="h-8 w-16 bg-surface-container rounded flex items-center justify-center">
+<span class="text-xs font-bold text-on-surface-variant">Nagad</span>
+</div>
+</label>
+<!-- Cash on Delivery -->
+<label class="flex items-center justify-between p-4 border border-primary rounded-lg cursor-pointer bg-primary-fixed/5 transition-colors">
+<div class="flex items-center gap-3">
+<input checked="" class="text-primary focus:ring-primary h-5 w-5 border-outline-variant" name="payment_method" type="radio" value="cod"/>
+<span class="font-label-md text-label-md text-on-surface">Cash on Delivery</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">local_atm</span>
+</label>
+</div>
+</section>
+<!-- Order Summary Section -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] p-5 border border-surface-variant mb-6">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Order Summary</h2>
+<div class="flex flex-col gap-3 font-body-md text-on-surface-variant">
+<div class="flex justify-between items-center">
+<span>Subtotal (2 items)</span>
+<span class="text-on-surface font-semibold">৳ 4,500</span>
+</div>
+<div class="flex justify-between items-center">
+<span>Shipping Fee</span>
+<span class="text-on-surface font-semibold">৳ 60</span>
+</div>
+<div class="flex justify-between items-center text-secondary">
+<span>Discount</span>
+<span class="font-semibold">- ৳ 200</span>
+</div>
+<hr class="border-t border-surface-variant my-2"/>
+<div class="flex justify-between items-center">
+<span class="font-headline-md text-headline-md text-on-surface">Total</span>
+<span class="font-price-lg text-price-lg text-primary">৳ 4,360</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Place Order Button -->
+<div class="fixed bottom-0 left-0 w-full bg-surface-container-lowest p-4 shadow-[0px_-8px_24px_rgba(0,0,0,0.08)] z-40 border-t border-surface-variant pb-safe">
+<div class="max-w-lg mx-auto flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Payment</span>
+<span class="font-price-lg text-price-lg text-primary">৳ 4,360</span>
+</div>
+<button class="bg-secondary-container hover:opacity-90 active:scale-95 text-on-secondary font-label-md text-label-md py-3 px-8 rounded-full shadow-md transition-all flex-1 text-center whitespace-nowrap flex justify-center items-center gap-2">
+                Place Order
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+</div>
+<div class="max-w-lg mx-auto mt-3 flex items-center justify-center gap-4 opacity-60 grayscale hover:grayscale-0 transition-all">
+<div class="flex items-center gap-1.5">
+<svg class="w-4 h-4" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 12-4.53z" fill="#EA4335"></path>
+</svg>
+<span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Google Secure</span>
+</div>
+<div class="w-px h-3 bg-outline-variant"></div>
+<div class="flex items-center gap-1.5">
+<svg class="w-4 h-4" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3.89 15.67L5.26 17l10.34-10.34L14.23 5.29 3.89 15.67z" fill="#FFCA28"></path>
+<path d="M15.6 6.66L14.23 5.29 3.89 15.67l.02.02 11.69-9.03z" fill="#FFA000"></path>
+<path d="M12 2L3.19 18.41l.15.15L12 2z" fill="#F57C00"></path>
+<path d="M12 2.14l8.81 16.27-.15.15L12 2.14z" fill="#FFCA28"></path>
+<path d="M12 22l8.81-3.59-.15-.15L12 22z" fill="#F57C00"></path>
+<path d="M12 22L3.19 18.41l.15.15L12 22z" fill="#FFA000"></path>
+</svg>
+<span class="text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Firebase</span>
+</div>
+</div></div>
+</body></html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Seller Dashboard Overview - AmarStore Bangladesh</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e2e2e4",
+                        "on-primary-container": "#92e7c3",
+                        "outline-variant": "#bec9c2",
+                        "on-background": "#1a1c1d",
+                        "inverse-surface": "#2f3132",
+                        "surface-container-low": "#f3f3f5",
+                        "secondary-fixed": "#ffdbcb",
+                        "primary-fixed-dim": "#83d7b4",
+                        "secondary": "#9e4300",
+                        "on-tertiary-fixed": "#1b1b1d",
+                        "on-surface-variant": "#3f4944",
+                        "on-surface": "#1a1c1d",
+                        "inverse-primary": "#83d7b4",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed": "#341100",
+                        "on-tertiary-fixed-variant": "#474649",
+                        "on-secondary-container": "#602600",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#e2e2e4",
+                        "tertiary-fixed-dim": "#c8c6c8",
+                        "primary-container": "#006a4e",
+                        "on-primary-fixed": "#002116",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#e4e2e4",
+                        "outline": "#6f7a73",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f0f0f2",
+                        "on-tertiary-container": "#d7d5d7",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#9ef4d0",
+                        "secondary-container": "#fe7b29",
+                        "surface-tint": "#046c50",
+                        "surface": "#f9f9fb",
+                        "secondary-fixed-dim": "#ffb691",
+                        "on-secondary-fixed-variant": "#793100",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary": "#00503a",
+                        "surface-container-high": "#e8e8ea",
+                        "surface-dim": "#d9dadc",
+                        "tertiary-container": "#5d5c5e",
+                        "error-container": "#ffdad6",
+                        "background": "#f9f9fb",
+                        "tertiary": "#454547",
+                        "surface-container": "#eeeef0",
+                        "on-primary-fixed-variant": "#00513b",
+                        "surface-bright": "#f9f9fb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "base": "8px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "price-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "price-lg": ["20px", { "lineHeight": "24px", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="fixed left-0 top-0 h-full p-4 space-y-4 bg-surface-container-low border-r border-outline-variant h-screen w-64 hidden md:flex flex-col z-40">
+<div class="flex items-center gap-3 mb-8 px-2">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A small, professional circular avatar representing a verified merchant's profile picture for a Bangladeshi store, set against a light background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu42A2QPHbTXVatdiTOki_sAb7A78h-ti2-0BQfpu6A6Ct56XphnGvPGFQ5_iUg7ShYpXxWsSCqGd2I5kANCV3Bc1tZs5auccRGOhQibV7LW_4HB4g5UoDdG8Px1h2UfME7ypTE-agJKCGU6IIsjJ4IkORg6ZTLRRKoSQ9snPNcWKLKX4g-tHAd36uQEXUUQuBTBbmPrAER9tvVvZdcue9ugP71cz5ysD6qSPVlXy01X7ZGDW0Lcym"/>
+<div>
+<h2 class="font-headline-md text-headline-md font-black text-primary">Deshi Store</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Verified Merchant</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold font-label-md text-label-md group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all font-label-md text-label-md hover:bg-surface-container-highest group" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+                Orders
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all font-label-md text-label-md hover:bg-surface-container-highest group" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all font-label-md text-label-md hover:bg-surface-container-highest group" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                Payments
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest rounded-lg transition-all font-label-md text-label-md hover:bg-surface-container-highest group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</nav>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">add</span>
+            New Product
+        </button>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-50 shadow-md flex items-center justify-between px-margin-mobile md:px-margin-desktop py-4 bg-surface text-primary font-body-md text-body-md">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Icon (simulated) -->
+<button class="md:hidden text-on-surface p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-headline-md text-headline-md font-bold text-primary hidden md:block">SellerCentral</div>
+</div>
+<!-- Search Bar (on_left in JSON, but placed centrally/leftish relative to actions) -->
+<div class="flex-1 max-w-md mx-4 hidden md:block">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 border border-outline-variant rounded-full bg-surface-container-lowest focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md transition-colors" placeholder="Search orders, products..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="notifications" class="p-2 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 rounded-full cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button aria-label="help" class="p-2 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 rounded-full cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button aria-label="account_circle" class="p-2 text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 rounded-full cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-margin-mobile md:p-margin-desktop bg-background overflow-y-auto">
+<div class="max-w-container-max mx-auto space-y-8">
+<!-- Page Title -->
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-background">Dashboard Overview</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Welcome back, Deshi Store. Here's what's happening today.</p>
+</div>
+<!-- Metric Cards (Bento Grid Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Total Sales -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0px_8px_24px_rgba(0,0,0,0.08)] transition-shadow border border-outline-variant/30 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Sales (Today)</p>
+<div class="p-2 bg-primary-container/20 rounded-lg text-primary">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+</div>
+<div>
+<p class="font-display-lg text-display-lg text-on-background">৳ 45,200</p>
+<p class="font-label-md text-label-md text-primary mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>
+                                +12.5% from yesterday
+                            </p>
+</div>
+</div>
+<!-- Pending Orders -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0px_8px_24px_rgba(0,0,0,0.08)] transition-shadow border border-outline-variant/30 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Pending Orders</p>
+<div class="p-2 bg-secondary-container/20 rounded-lg text-secondary">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+</div>
+<div>
+<p class="font-display-lg text-display-lg text-on-background">34</p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-2 flex items-center gap-1">
+                                Needs your attention
+                            </p>
+</div>
+</div>
+<!-- Low Stock Items -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0px_8px_24px_rgba(0,0,0,0.08)] transition-shadow border border-error-container flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-error/5 rounded-bl-full"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Low Stock Items</p>
+<div class="p-2 bg-error-container text-error rounded-lg">
+<span class="material-symbols-outlined">warning</span>
+</div>
+</div>
+<div class="relative z-10">
+<p class="font-display-lg text-display-lg text-error">12</p>
+<p class="font-label-md text-label-md text-on-surface-variant mt-2 flex items-center gap-1">
+                                Items &lt; 5 units left
+                            </p>
+</div>
+</div>
+<!-- Average Rating -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0px_8px_24px_rgba(0,0,0,0.08)] transition-shadow border border-outline-variant/30 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Average Rating</p>
+<div class="p-2 bg-surface-container-high rounded-lg text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<p class="font-display-lg text-display-lg text-on-background">4.8</p>
+<p class="font-body-md text-body-md text-on-surface-variant">/ 5.0</p>
+</div>
+<p class="font-label-md text-label-md text-primary mt-2 flex items-center gap-1">
+                                Based on 342 reviews
+                            </p>
+</div>
+</div>
+</div>
+<!-- Mid Section: Chart and Quick Actions -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Sales Chart Area (takes 2/3 space) -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-6 rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-background">Weekly Sales Trends</h3>
+<select class="font-label-md text-label-md bg-surface-container-low border-none rounded-lg px-3 py-1 focus:ring-0 cursor-pointer">
+<option>This Week</option>
+<option>Last Week</option>
+<option>This Month</option>
+</select>
+</div>
+<!-- Simulated Chart Area -->
+<div class="w-full h-64 relative flex items-end border-b border-l border-outline-variant pb-2 pl-2">
+<!-- Y-axis labels -->
+<div class="absolute left-0 bottom-0 h-full flex flex-col justify-between text-xs text-on-surface-variant -ml-8 pt-2 pb-6">
+<span>50k</span>
+<span>30k</span>
+<span>10k</span>
+<span>0</span>
+</div>
+<!-- X-axis labels and bars (simulated line/area chart using CSS) -->
+<div class="w-full h-full flex justify-between items-end px-4 relative">
+<!-- Area filling (simulated with SVG path placeholder or CSS clip-path for simplicity here, standard bars used for robust HTML rendering) -->
+<div class="w-1/6 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 hover:bg-primary/40 rounded-t-sm h-[40%] relative transition-colors cursor-pointer">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">15k</div>
+</div>
+<span class="text-xs text-on-surface-variant">Mon</span>
+</div>
+<div class="w-1/6 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 hover:bg-primary/40 rounded-t-sm h-[60%] relative transition-colors cursor-pointer">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">25k</div>
+</div>
+<span class="text-xs text-on-surface-variant">Tue</span>
+</div>
+<div class="w-1/6 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 hover:bg-primary/40 rounded-t-sm h-[30%] relative transition-colors cursor-pointer">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">10k</div>
+</div>
+<span class="text-xs text-on-surface-variant">Wed</span>
+</div>
+<div class="w-1/6 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/40 rounded-t-sm h-[80%] relative transition-colors cursor-pointer border-t-2 border-primary">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs py-1 px-2 rounded opacity-100 transition-opacity">38k</div>
+</div>
+<span class="text-xs text-on-surface-variant font-bold">Thu</span>
+</div>
+<div class="w-1/6 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 hover:bg-primary/40 rounded-t-sm h-[50%] relative transition-colors cursor-pointer">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">20k</div>
+</div>
+<span class="text-xs text-on-surface-variant">Fri</span>
+</div>
+<div class="w-1/6 flex flex-col items-center gap-2 group">
+<div class="w-full bg-primary/20 hover:bg-primary/40 rounded-t-sm h-[70%] relative transition-colors cursor-pointer">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">30k</div>
+</div>
+<span class="text-xs text-on-surface-variant">Sat</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Quick Actions & Payout -->
+<div class="flex flex-col gap-gutter">
+<!-- Payout Summary -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/30 flex-1 flex flex-col justify-center relative overflow-hidden">
+<!-- Subtle background pattern/gradient -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/4"></div>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase mb-2 relative z-10">Current Balance</h3>
+<p class="font-display-lg text-display-lg text-on-background mb-1 relative z-10">৳ 128,450</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 relative z-10">Available for withdrawal</p>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-on-primary-fixed-variant transition-colors shadow-md relative z-10">
+<span class="material-symbols-outlined">account_balance</span>
+                                Withdraw Funds
+                            </button>
+<p class="text-xs text-center text-on-surface-variant mt-3 relative z-10">via bKash / Nagad / Bank</p>
+</div>
+<!-- Quick Actions Grid -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30">
+<h3 class="font-label-md text-label-md text-on-background mb-4">Quick Actions</h3>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex flex-col items-center justify-center gap-2 p-4 bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-colors text-on-surface">
+<span class="material-symbols-outlined text-primary">add_circle</span>
+<span class="font-label-md text-label-md text-sm text-center">Add Product</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-4 bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-colors text-on-surface">
+<span class="material-symbols-outlined text-primary">storefront</span>
+<span class="font-label-md text-label-md text-sm text-center">View Shop</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-4 bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-colors text-on-surface">
+<span class="material-symbols-outlined text-primary">campaign</span>
+<span class="font-label-md text-label-md text-sm text-center">Marketing</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-4 bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-colors text-on-surface">
+<span class="material-symbols-outlined text-primary">support_agent</span>
+<span class="font-label-md text-label-md text-sm text-center">Help Center</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Orders Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant/30 overflow-hidden mb-8">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-headline-md text-headline-md text-on-background">Recent Orders</h3>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">View All</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low font-label-md text-label-md text-on-surface-variant">
+<th class="py-4 px-6 font-semibold">Order ID</th>
+<th class="py-4 px-6 font-semibold">Customer Name</th>
+<th class="py-4 px-6 font-semibold">Date</th>
+<th class="py-4 px-6 font-semibold">Status</th>
+<th class="py-4 px-6 font-semibold text-right">Amount (৳)</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-background divide-y divide-outline-variant/50">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="py-4 px-6 font-semibold text-primary">#ORD-9932</td>
+<td class="py-4 px-6 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs">RK</div>
+                                        Rahim Khan
+                                    </td>
+<td class="py-4 px-6 text-on-surface-variant text-sm">Oct 24, 10:30 AM</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary-container/20 text-secondary-container">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+                                            Pending
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right font-semibold">1,250</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="py-4 px-6 font-semibold text-primary">#ORD-9931</td>
+<td class="py-4 px-6 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold text-xs">SA</div>
+                                        Sadia Akter
+                                    </td>
+<td class="py-4 px-6 text-on-surface-variant text-sm">Oct 24, 09:15 AM</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-container/20 text-primary">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                                            Shipped
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right font-semibold">3,400</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="py-4 px-6 font-semibold text-primary">#ORD-9930</td>
+<td class="py-4 px-6 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container/30 text-on-secondary-container flex items-center justify-center font-bold text-xs">MH</div>
+                                        Mahmud Hasan
+                                    </td>
+<td class="py-4 px-6 text-on-surface-variant text-sm">Oct 23, 04:45 PM</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-container-highest text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                                            Delivered
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right font-semibold">850</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="py-4 px-6 font-semibold text-primary">#ORD-9929</td>
+<td class="py-4 px-6 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs">FA</div>
+                                        Fariha Alam
+                                    </td>
+<td class="py-4 px-6 text-on-surface-variant text-sm">Oct 23, 02:10 PM</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-container/20 text-primary">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                                            Shipped
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right font-semibold">12,000</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="py-4 px-6 font-semibold text-primary">#ORD-9928</td>
+<td class="py-4 px-6 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold text-xs">TH</div>
+                                        Tanvir Hossain
+                                    </td>
+<td class="py-4 px-6 text-on-surface-variant text-sm">Oct 23, 11:20 AM</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-container-highest text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                                            Delivered
+                                        </span>
+</td>
+<td class="py-4 px-6 text-right font-semibold">4,150</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

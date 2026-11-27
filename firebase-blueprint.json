@@ -1,0 +1,153 @@
+{
+  "project": "SK Shop",
+  "databaseId": "ai-studio-android-skshop-e6998008-b8ce-4118-9869-324b71e21ce1",
+  "auth": {
+    "provider": "Google Sign-In via Credential Manager",
+    "bootstrapAdminEmail": "jobayedshikder2@gmail.com"
+  },
+  "entities": {
+    "UserProfile": {
+      "path": "/users/{userId}",
+      "description": "Customer or admin profile with preferences and delivery defaults",
+      "requiredFields": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"],
+      "optionalFields": [
+        "photoUrl",
+        "phone",
+        "district",
+        "thana",
+        "address",
+        "preferredLanguage",
+        "darkMode",
+        "notifOrderUpdates",
+        "notifPromotions"
+      ]
+    },
+    "AdminRole": {
+      "path": "/admin_roles/{userId}",
+      "description": "RBAC admin marker documents",
+      "requiredFields": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "CartItem": {
+      "path": "/users/{userId}/cart/{itemId}",
+      "description": "User-scoped shopping cart line items",
+      "requiredFields": [
+        "productId",
+        "productName",
+        "productNameBn",
+        "unitPrice",
+        "size",
+        "quantity",
+        "imageKey",
+        "addedAt"
+      ]
+    },
+    "WishlistItem": {
+      "path": "/users/{userId}/wishlist/{productId}",
+      "description": "User-scoped wishlist favorites",
+      "requiredFields": [
+        "productId",
+        "productName",
+        "productNameBn",
+        "price",
+        "originalPrice",
+        "imageKey",
+        "category",
+        "addedAt"
+      ]
+    },
+    "Category": {
+      "path": "/categories/{categoryId}",
+      "description": "Shop product categories",
+      "requiredFields": ["name", "nameBn", "slug", "iconName", "displayOrder", "active"]
+    },
+    "Product": {
+      "path": "/products/{productId}",
+      "description": "Fashion & lifestyle product catalog items",
+      "requiredFields": [
+        "title",
+        "price",
+        "description",
+        "category",
+        "image",
+        "brand",
+        "originalPrice",
+        "stock",
+        "sizes",
+        "images",
+        "rating",
+        "reviewCount",
+        "descriptionBn",
+        "active",
+        "featured",
+        "flashSale",
+        "createdAt",
+        "updatedAt"
+      ],
+      "optionalFields": ["name", "nameBn", "badge", "fabric"]
+    },
+    "FcmTokenRecord": {
+      "path": "/fcm_tokens/{tokenId}",
+      "description": "Registered FCM device tokens for push alerts",
+      "requiredFields": ["userId", "token", "role", "platform", "updatedAt"]
+    },
+    "Order": {
+      "path": "/orders/{orderId}",
+      "description": "Customer orders with separated paymentStatus and orderStatus",
+      "requiredFields": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerPhone",
+        "district",
+        "thana",
+        "deliveryAddress",
+        "items",
+        "subtotal",
+        "deliveryFee",
+        "discountAmount",
+        "totalAmount",
+        "paymentMethod",
+        "paymentStatus",
+        "orderStatus",
+        "createdAt",
+        "updatedAt"
+      ],
+      "optionalFields": ["notes", "trackingNote", "cancelledBy"]
+    },
+    "NotificationLog": {
+      "path": "/notifications/{notificationId}",
+      "description": "Admin seller alert logs and customer order status notifications",
+      "requiredFields": [
+        "recipientUserId",
+        "orderId",
+        "orderNumber",
+        "type",
+        "title",
+        "message",
+        "deliveryStatus",
+        "readFlag",
+        "createdAt"
+      ]
+    },
+    "StoreSettings": {
+      "path": "/settings/{settingId}",
+      "description": "Storewide banners, support email, and delivery fee configuration",
+      "requiredFields": [
+        "storeName",
+        "supportEmail",
+        "heroTitle",
+        "heroTitleBn",
+        "heroSubtitle",
+        "heroSubtitleBn",
+        "announcement",
+        "announcementBn",
+        "dhakaDeliveryFee",
+        "outsideDhakaFee",
+        "freeDeliveryThreshold",
+        "flashSaleActive",
+        "updatedAt"
+      ],
+      "optionalFields": ["whatsappNumber"]
+    }
+  }
+}
